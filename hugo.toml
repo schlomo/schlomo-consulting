@@ -1,0 +1,61 @@
+baseURL = "https://consulting.schlomo.schapiro.org/"
+title = "Schlomo Schapiro — IT-Beratung & Open Source"
+
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[sitemap]
+  changefreq = "monthly"
+  filename = "sitemap.xml"
+
+[markup.goldmark.renderer]
+  # Content is author-maintained in this repository.
+  unsafe = true
+
+[languages]
+  [languages.de]
+    locale = "de-DE"
+    label = "Deutsch"
+    title = "Schlomo Schapiro — IT-Beratung & Open Source"
+    weight = 1
+    [languages.de.params]
+      description = "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-Entwicklung und Open-Source-Support (ReaR, Google Workspace Add-ons) aus Berlin."
+      ogLocale = "de_DE"
+
+  # To enable English later:
+  # 1. Uncomment the block below.
+  # 2. Add i18n/en.toml and content/_index.en.md.
+  # 3. The language switcher in layouts/partials/language-switcher.html activates automatically.
+  #
+  # [languages.en]
+  #   locale = "en-US"
+  #   label = "English"
+  #   title = "Schlomo Schapiro — IT Consulting & Open Source"
+  #   weight = 2
+  #   [languages.en.params]
+  #     description = "Independent IT consulting, custom AI development, and Open Source support (ReaR, Google Workspace Add-ons) from Berlin."
+  #     ogLocale = "en_US"
+
+[params]
+  author = "Schlomo Schapiro"
+  siteName = "Schlomo Schapiro"
+  homepage = "https://schlomo.schapiro.org"
+  email = "schlomo+consulting@schapiro.org"
+  meetingUrl = "https://go.schapiro.org/meet"
+  impressumUrl = "https://www.schapiro.org/impressum/"
+
+  # Single source of truth for the color palette (matching archive.schlomo.schapiro.org).
+  # Emitted as CSS custom properties in layouts/_default/baseof.html.
+  # Never hard-code colors in assets/css/style.css or templates.
+  [params.colors]
+    primary-color = "#2c5aa0"    # headings gradient start, hover accents
+    secondary-color = "#4a90e2"  # links, gradient end, hover borders
+    accent-color = "#7b68ee"     # badges, highlight accents
+    text-color = "#2c3e50"       # body text
+    text-light = "#6c757d"       # secondary text
+    background = "#f8fafc"       # page background
+    surface = "#ffffff"          # cards, buttons, text on primary backgrounds
+    border = "#e2e8f0"           # card and divider borders

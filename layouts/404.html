@@ -1,0 +1,9 @@
+{{ define "main" }}
+<empty-state>
+    <h2>404 — {{ i18n "not_found_title" }}</h2>
+    <p>{{ i18n "not_found_text" }}</p>
+    <back-link>
+        <a href="{{ .Site.Home.RelPermalink }}">← {{ i18n "not_found_button" }}</a>
+    </back-link>
+</empty-state>
+{{ end }}

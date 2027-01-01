@@ -1,0 +1,20 @@
+{{- /* Lists only translations that actually exist; hidden while single-language. */ -}}
+{{- $pages := .AllTranslations -}}
+{{- if eq .Kind "404" -}}
+  {{- $pages = slice -}}
+  {{- range hugo.Sites }}{{ $pages = $pages | append .Home }}{{ end -}}
+{{- end -}}
+{{- $pages = sort $pages "Language.Weight" -}}
+{{- if gt (len $pages) 1 }}
+<nav class="language-switcher" aria-label="Languages">
+  <ul>
+    {{- range $pages }}
+    <li{{ if eq .Language.Lang $.Site.Language.Lang }} aria-current="page"{{ end }}>
+      <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" aria-label="{{ .Language.Label }}">
+        <span class="lang-full">{{ .Language.Label }}</span><span class="lang-abbr" aria-hidden="true">{{ .Language.Lang | upper }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

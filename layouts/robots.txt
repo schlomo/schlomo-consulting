@@ -1,0 +1,6 @@
+User-agent: *
+{{ if ne hugo.Environment "production" }}
+Disallow: /
+{{ else }}
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{ end }}

@@ -1,0 +1,4 @@
+# Permanent redirects from legacy Google Sites URLs.
+# Every rule requires an explicit 301 status code (Cloudflare defaults to 302).
+/home / 301
+/home/ / 301
