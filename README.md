@@ -23,7 +23,7 @@ Prerequisites: `hugo` (version in `bin/hugo-version`) and `node` (>= 20).
 Connect this GitHub repository in the Cloudflare dashboard (Workers & Pages → Create → Workers → Connect Git):
 - **Build command:** `bash ./bin/ci-build.sh`
 - **Deploy command:** `npx wrangler deploy`
-- **Non-production branch deploy command (PR previews):** `npx wrangler versions upload`
+- **Preview command (PR previews):** `npx wrangler preview`
 
 All routing, custom domain, 404 handling, and preview URL settings live in `wrangler.jsonc`.
 
