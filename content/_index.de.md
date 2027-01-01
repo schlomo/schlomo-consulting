@@ -4,9 +4,12 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 ---
 
 <div class="intro-lead">
+<img class="intro-portrait" src="/images/schlomo-portrait.svg" alt="Porträtfoto von Schlomo Schapiro" width="180" height="180">
+<div class="intro-text">
 <p><strong>Unabhängige IT-Beratung, Open-Source-Support und Spezialentwicklung aus Berlin.</strong></p>
 <p>Ich unterstütze kleinere Unternehmen, Kanzleien, Vereine und Teams dabei, Ordnung, Übersicht und Verlässlichkeit in ihre IT zu bringen — pragmatisch, verständlich und ohne eigenes Verkaufsinteresse an Lizenzen, Hardware oder Wartungsverträgen.</p>
 <p>Mehr zu meiner Arbeitsweise und meinen Themen steht auf meinem <a href="https://schlomo.schapiro.org" target="_blank" rel="noopener">Blog</a>, in der Liste meiner <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationen und Vorträge</a>, bei meinen <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a> und auf der <a href="https://schlomo.schapiro.org/p/software.html" target="_blank" rel="noopener">Software-Übersicht</a>.</p>
+</div>
 </div>
 
 <section class="section-card featured" id="it-check">
