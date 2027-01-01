@@ -4,12 +4,10 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 ---
 
 <div class="intro-lead">
+<p class="intro-heading"><strong>Unabhängige IT-Beratung, Open-Source-Support und Spezialentwicklung aus Berlin.</strong></p>
 <img class="intro-portrait" src="/images/schlomo-portrait.svg" alt="Porträtfoto von Schlomo Schapiro" width="180" height="180">
-<div class="intro-text">
-<p><strong>Unabhängige IT-Beratung, Open-Source-Support und Spezialentwicklung aus Berlin.</strong></p>
 <p>Ich unterstütze kleinere Unternehmen, Kanzleien, Vereine und Teams dabei, Ordnung, Übersicht und Verlässlichkeit in ihre IT zu bringen — pragmatisch, verständlich und ohne eigenes Verkaufsinteresse an Lizenzen, Hardware oder Wartungsverträgen.</p>
 <p>Mehr zu meiner Arbeitsweise und meinen Themen steht auf meinem <a href="https://schlomo.schapiro.org" target="_blank" rel="noopener">Blog</a>, in der Liste meiner <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationen und Vorträge</a>, bei meinen <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a> und auf der <a href="https://schlomo.schapiro.org/p/software.html" target="_blank" rel="noopener">Software-Übersicht</a>.</p>
-</div>
 </div>
 
 <section class="section-card featured" id="it-check">
@@ -81,8 +79,8 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 
 <h3>Referenz aus der Praxis: Nachlass-Archiv &amp; Gedenkseite Boris Schapiro</h3>
 <ul>
-  <li><strong>KI-gestütztes Privatarchiv:</strong> Aufbereitung und Erschließung eines rund 200 GB großen Nachlasses (Texte, Briefe, Aufnahmen, Fotos und Dokumente) mit strukturierter Suche, Transkription und KI-Werkzeugen für die redaktionelle Arbeit — mit strikter menschlicher Prüfung vor jeder Veröffentlichung.</li>
-  <li><strong>Mehrsprachige Werkausgabe <a href="https://boris.schapiro.org/" target="_blank" rel="noopener">boris.schapiro.org</a>:</strong> Schnelle, datensparsame statische Website (Hugo auf Cloudflare) mit Volltextsuche, vier Sprachen inklusive Hebräisch (RTL) und Kyrillisch sowie klarer Trennung zwischen privatem Archiv und öffentlichem Webauftritt.</li>
+  <li><strong>KI-gestütztes Privatarchiv:</strong> Erschließung eines rund 250 GB großen Nachlasses aus unterschiedlichsten Quellen — Gedichte, Prosa, Briefe, E-Mails, Verträge, Facebook-Texte, Ton- und Filmaufnahmen sowie Fotos. Das System verbindet strukturierte Suche und Transkription mit gelernten Vorlieben, Stilmerkmalen und Eigenheiten des Werks. Gekoppelt an starke KI-Modelle über <strong>MCP</strong> entsteht daraus ein quellenbasierter KI-Fachexperte für Recherche und Redaktion — mit menschlicher Prüfung vor jeder Veröffentlichung.</li>
+  <li><strong>Mehrsprachige Werkausgabe <a href="https://boris.schapiro.org/" target="_blank" rel="noopener">boris.schapiro.org</a>:</strong> Schnelle, datensparsame und mehrsprachige statische Website (Hugo auf Cloudflare) mit Volltextsuche sowie klarer Trennung zwischen privatem Archiv und öffentlichem Webauftritt.</li>
 </ul>
 </section>
 

@@ -183,9 +183,7 @@ h3 {
 
 /* Content Cards (matching archive.schlomo.schapiro.org card aesthetic) */
 .intro-lead {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
+    display: flow-root;
     font-size: 1.05rem;
     margin-bottom: 1.75rem;
     padding: 1.65rem 1.85rem;
@@ -195,20 +193,21 @@ h3 {
     box-shadow: var(--shadow);
 }
 
+.intro-heading {
+    font-size: 1.12rem;
+    margin-bottom: 1rem;
+}
+
 .intro-portrait {
-    flex-shrink: 0;
-    width: 176px;
-    height: 176px;
+    float: right;
+    margin: 0.15rem 0 0.75rem 1.5rem;
+    width: 172px;
+    height: 172px;
     border-radius: 14px;
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
     object-fit: cover;
     display: block;
-}
-
-.intro-text {
-    flex: 1;
-    min-width: 0;
 }
 
 .section-card {
@@ -450,17 +449,6 @@ site-footer a:hover {
         font-size: 1.45rem;
     }
 
-    .intro-lead {
-        flex-direction: column;
-        text-align: center;
-        gap: 1.25rem;
-    }
-
-    .intro-portrait {
-        width: 152px;
-        height: 152px;
-    }
-
     .intro-lead,
     .section-card {
         padding: 1.35rem 1.25rem;
@@ -472,6 +460,15 @@ site-footer a:hover {
 
     .language-switcher .lang-abbr {
         display: inline;
+    }
+}
+
+@media (max-width: 640px) {
+    .intro-portrait {
+        float: none;
+        margin: 0 auto 1.15rem auto;
+        width: 156px;
+        height: 156px;
     }
 }
 
