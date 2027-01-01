@@ -5,6 +5,9 @@
 // - Non-404 pages have canonical + Open Graph tags
 // - Internal href/src attributes and in-page #anchor targets resolve
 // - static/_redirects uses explicit 301 status codes and valid targets
+//
+// Parses HTML tag attributes in any order with quoted or unquoted values
+// (as emitted by `hugo build --minify`).
 import fs from "node:fs";
 import path from "node:path";
 
@@ -27,6 +30,26 @@ function walkHtml(dir) {
     } else if (entry.name.endsWith(".html")) {
       out.push(full);
     }
+  }
+  return out;
+}
+
+function parseAttrs(attrString) {
+  const attrs = {};
+  const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  for (const m of attrString.matchAll(re)) {
+    const key = m[1].toLowerCase();
+    const val = m[2] ?? m[3] ?? m[4] ?? "";
+    attrs[key] = val;
+  }
+  return attrs;
+}
+
+function parseTags(html, tagName) {
+  const out = [];
+  const re = new RegExp(`<${tagName}\\b([^>]*)>`, "gi");
+  for (const m of html.matchAll(re)) {
+    out.push(parseAttrs(m[1]));
   }
   return out;
 }
@@ -89,14 +112,19 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const is404 = path.basename(file) === "404.html";
 
+  const links = parseTags(html, "link");
+  const metas = parseTags(html, "meta");
+
   if (!/<title>[^<]+<\/title>/i.test(html)) {
     fail(`${rel}: missing non-empty <title>`);
   }
-  if (!/rel=(?:"icon"|icon)/i.test(html)) {
+  if (!links.some((l) => l.rel === "icon" && l.href)) {
     fail(`${rel}: missing favicon <link rel="icon">`);
   }
 
-  const hasNoindex = /<meta[^>]+name=(?:"robots"|robots)[^>]+content=(?:"[^"]*noindex[^"]*"|noindex)/i.test(html);
+  const hasNoindex = metas.some(
+    (m) => m.name?.toLowerCase() === "robots" && /\bnoindex\b/i.test(m.content || "")
+  );
   if (is404 || !isProduction) {
     if (!hasNoindex) {
       fail(`${rel}: expected <meta name="robots" content="noindex"> (${is404 ? "404 page" : "non-production build"})`);
@@ -106,15 +134,14 @@ for (const file of htmlFiles) {
   }
 
   if (!is404) {
-    if (!/<meta[^>]+name=(?:"description"|description)[^>]+content="[^"]+"/i.test(html)) {
+    if (!metas.some((m) => m.name?.toLowerCase() === "description" && m.content)) {
       fail(`${rel}: missing meta description`);
     }
-    if (!/<link[^>]+rel=(?:"canonical"|canonical)[^>]+href="https?:\/\//i.test(html)) {
+    if (!links.some((l) => l.rel === "canonical" && /^https?:\/\//i.test(l.href || ""))) {
       fail(`${rel}: missing absolute canonical link`);
     }
     for (const prop of ["og:title", "og:description", "og:url"]) {
-      const re = new RegExp(`<meta[^>]+property="${prop}"[^>]+content="[^"]+"`, "i");
-      if (!re.test(html)) {
+      if (!metas.some((m) => m.property?.toLowerCase() === prop && m.content)) {
         fail(`${rel}: missing Open Graph tag ${prop}`);
       }
     }
@@ -122,13 +149,13 @@ for (const file of htmlFiles) {
 
   // Collect element IDs for in-page anchor checks
   const ids = new Set();
-  for (const m of html.matchAll(/\bid=(?:"([^"]+)"|([^\s>]+))/gi)) {
-    ids.add(m[1] || m[2]);
+  for (const m of html.matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi)) {
+    ids.add(m[1] || m[2] || m[3]);
   }
 
-  // Check internal href/src references
-  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
-    const url = m[1];
+  // Check internal href/src references (quoted or unquoted)
+  for (const m of html.matchAll(/\b(?:href|src)=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi)) {
+    const url = m[1] || m[2] || m[3];
     if (
       url.startsWith("http://") ||
       url.startsWith("https://") ||
