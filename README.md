@@ -5,7 +5,7 @@ Source repository for [consulting.schlomo.schapiro.org](https://consulting.schlo
 ## Stack
 
 - **Generator:** [Hugo](https://gohugo.io/) (pinned in `bin/hugo-version`), zero JavaScript, zero external web fonts, zero tracking.
-- **Hosting:** Cloudflare Workers Static Assets configured in `wrangler.jsonc` (`custom_domain: true`, `workers_dev: false`, `preview_urls: true`, `not_found_handling: "404-page"`).
+- **Hosting:** Cloudflare Workers Static Assets configured in `wrangler.jsonc` (`custom_domain: true`, `workers_dev: false`, `preview_urls: true`, `previews: {}`, `not_found_handling: "404-page"`).
 - **CI & Previews:** `./bin/ci-build.sh` installs the pinned Hugo release (SHA-256 verified) into `.cache/bin` and runs `./build.sh -p` on `main` or `./build.sh` (with `noindex`) on preview branches.
 
 ## Local Development
@@ -24,6 +24,7 @@ Connect this GitHub repository in the Cloudflare dashboard (Workers & Pages → 
 - **Build command:** `bash ./bin/ci-build.sh`
 - **Deploy command:** `npx wrangler deploy`
 - **Preview command (PR previews):** `npx wrangler preview`
+- **Domains:** Keep `consulting.schlomo.schapiro.org` on **Production only** and enable **Preview** under **Worker URL (`*.workers.dev`)** so PR previews avoid 4th-level wildcard TLS requirements and receive `X-Robots-Tag: noindex` automatically.
 
 All routing, custom domain, 404 handling, and preview URL settings live in `wrangler.jsonc`.
 
