@@ -35,7 +35,7 @@ body {
     background: var(--background);
     max-width: 900px;
     margin: 0 auto;
-    padding: 40px 20px 60px 20px;
+    padding: 36px 20px 60px 20px;
 }
 
 .skip-link {
@@ -54,17 +54,17 @@ body {
     z-index: 100;
 }
 
-/* Header & Navigation */
+/* Header & Sticky Navigation */
 site-header {
     display: block;
-    margin-bottom: 2.25rem;
+    margin-bottom: 0.75rem;
 }
 
 h1 {
     font-size: 2.35rem;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
     letter-spacing: -0.025em;
     line-height: 1.2;
 }
@@ -85,10 +85,18 @@ h1 a:hover {
 }
 
 .jump-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 0.5rem;
+    padding: 0.7rem 0.5rem;
+    margin: 0 -0.5rem 1.75rem -0.5rem;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
 }
 
 .jump-nav a {
@@ -110,6 +118,20 @@ h1 a:hover {
     color: var(--surface);
     border-color: var(--primary-color);
     transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.jump-nav a.nav-cta {
+    background: var(--primary-color);
+    color: var(--surface);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.jump-nav a.nav-cta:hover {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--surface);
 }
 
 /* Top-right bar (בס״ד + optional language switcher) */
@@ -235,7 +257,7 @@ h3 {
     position: relative;
     overflow: hidden;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    scroll-margin-top: 1.25rem;
+    scroll-margin-top: 4.5rem;
 }
 
 .section-card::before {
@@ -267,7 +289,27 @@ h3 {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--accent-color);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.45rem;
+}
+
+.pill-badge {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    color: var(--primary-color);
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.65rem;
+}
+
+.audience-note {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.15rem;
+    font-size: 0.96rem;
+    margin: 1rem 0 1.25rem 0;
 }
 
 .section-card ul,
@@ -327,6 +369,7 @@ h3 {
 .cta-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.75rem;
     margin-top: 1.25rem;
 }
@@ -370,6 +413,93 @@ h3 {
     color: var(--primary-color);
     text-decoration: none;
     transform: translateY(-2px);
+}
+
+.card-cta {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+.card-cta a {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.print-link {
+    background: none;
+    border: none;
+    padding: 0.35rem 0.25rem;
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--text-light);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.print-link:hover {
+    color: var(--primary-color);
+}
+
+/* Frictionless Contact Controls */
+.contact-controls {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0 1.35rem 0;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.15rem;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-color);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.copy-btn.copied {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--surface);
+}
+
+.contact-hint {
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+.contact-legal {
+    font-size: 0.9rem;
+    color: var(--text-light);
 }
 
 /* Empty State / 404 */
@@ -450,10 +580,14 @@ site-footer a:hover {
     text-decoration: none;
 }
 
+.print-meta {
+    display: none;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     body {
-        padding: 24px 16px 64px 16px;
+        padding: 20px 16px 64px 16px;
     }
 
     h1 {
@@ -462,6 +596,16 @@ site-footer a:hover {
 
     h2 {
         font-size: 1.45rem;
+    }
+
+    .jump-nav {
+        gap: 0.35rem;
+        padding: 0.55rem 0.25rem;
+    }
+
+    .jump-nav a {
+        padding: 0.35rem 0.72rem;
+        font-size: 0.84rem;
     }
 
     .intro-lead,
@@ -492,5 +636,98 @@ site-footer a:hover {
         flex-direction: column;
         text-align: center;
         gap: 0.75rem;
+    }
+}
+
+/* Print / A4 PDF Stylesheet for Word-of-Mouth Forwarding */
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm 16mm;
+    }
+
+    body {
+        background: var(--surface);
+        max-width: none;
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.45;
+    }
+
+    .skip-link,
+    .jump-nav,
+    .language-switcher,
+    .cta-row,
+    .card-cta,
+    .copy-btn,
+    .print-link,
+    site-footer {
+        display: none !important;
+    }
+
+    h1 {
+        font-size: 18pt;
+        margin-bottom: 0.5rem;
+    }
+
+    h1 a {
+        background: none;
+        -webkit-text-fill-color: var(--primary-color);
+        color: var(--primary-color);
+    }
+
+    h2 {
+        font-size: 13.5pt;
+        margin-bottom: 0.5rem;
+    }
+
+    .intro-lead,
+    .section-card {
+        box-shadow: none;
+        padding: 0.9rem 1.1rem;
+        margin-bottom: 0.9rem;
+        border-radius: 8px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .intro-portrait {
+        width: 110px;
+        height: 110px;
+        box-shadow: none;
+    }
+
+    .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+        margin: 0.75rem 0;
+    }
+
+    .topic-tile,
+    .price-box,
+    .contact-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 0.6rem 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        box-shadow: none;
+        border-width: 1px;
+        padding: 0.25rem 0.6rem;
+        color: var(--text-color);
+        background: var(--surface);
+        border-color: var(--border);
+    }
+
+    .print-meta {
+        display: block;
+        margin-top: 1rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid var(--border);
+        font-size: 9pt;
+        color: var(--text-light);
+        text-align: center;
     }
 }

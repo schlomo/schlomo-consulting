@@ -6,15 +6,21 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 <div class="intro-lead">
 <p class="intro-heading"><strong>Unabhängige IT-Beratung, Open-Source-Support und Spezialentwicklung aus Berlin.</strong></p>
 <img class="intro-portrait" src="/images/schlomo-portrait.svg" alt="Porträtfoto von Schlomo Schapiro" width="180" height="180">
-<p>Ich unterstütze kleinere Unternehmen, Kanzleien, Vereine und Teams dabei, Ordnung, Übersicht und Verlässlichkeit in ihre IT zu bringen — pragmatisch, verständlich und ohne eigenes Verkaufsinteresse an Lizenzen, Hardware oder Wartungsverträgen.</p>
-<p>Mehr zu meiner Arbeitsweise und meinen Themen steht auf meinem <a href="https://schlomo.schapiro.org" target="_blank" rel="noopener">Blog</a>, in der Liste meiner <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationen und Vorträge</a>, bei meinen <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a> und auf der <a href="https://schlomo.schapiro.org/p/software.html" target="_blank" rel="noopener">Software-Übersicht</a>.</p>
+<p>Ich unterstütze kleinere Unternehmen, Kanzleien, Verwaltungen, Vereine und Gemeinden dabei, Ordnung, Übersicht und Verlässlichkeit in ihre IT zu bringen — pragmatisch, verständlich und ohne eigenes Verkaufsinteresse an Lizenzen, Hardware oder Wartungsverträgen.</p>
+<p>Seit 30 Jahren arbeite ich in der IT-Praxis, schreibe regelmäßig für <em>iX</em> und Heise, spreche auf Fachkonferenzen und entwickle Open-Source-Software. Genau diese Erfahrung stelle ich auch kleineren Organisationen auf Augenhöhe zur Verfügung.</p>
+<div class="cta-row">
+  <a class="btn-primary" href="#it-check">Zum IT-Check kompakt</a>
+  <a class="btn-secondary" href="#kontakt">Kurz unverbindlich sprechen</a>
+</div>
 </div>
 
 <section class="section-card featured" id="it-check">
-<span class="section-eyebrow">Einstiegspaket zum Festpreis</span>
-<h2>IT-Check kompakt</h2>
+<span class="section-eyebrow pill-badge">IT-CHECK KOMPAKT · KOMPLETT-CHECK ZUM FESTPREIS</span>
+<h2>Unabhängige IT-Standortbestimmung: Risiken schließen, Potenziale heben</h2>
 
-<p>Du willst wissen, wie es um eure IT wirklich steht — ohne Beratungs-Theater und auf Augenhöhe mit eurem bestehenden IT-Betreuer? Der <strong>IT-Check kompakt</strong> bringt in kurzer Zeit Klarheit in fünf konkrete Felder:</p>
+<p>Du willst wissen, wie es um eure IT wirklich steht — sachlich, ohne Verkaufsagenda und partnerschaftlich mit eurem bestehenden IT-Betreuer? Der <strong>IT-Check kompakt</strong> bringt in kurzer Zeit Klarheit in fünf konkrete Felder:</p>
+
+<p class="audience-note"><strong>Für wen sich das lohnt:</strong> Für Unternehmen, Kanzleien, Verwaltungen, Vereine und Gemeinden ohne eigene IT-Abteilung, die einmal eine ehrliche Gesamtsicht brauchen – genauso wie für Organisationen mit ein oder zwei eigenen IT-Verantwortlichen, die sich konstruktiven Rückhalt und einen unabhängigen Blick von außen wünschen.</p>
 
 <div class="topic-grid">
   <div class="topic-tile">
@@ -42,17 +48,18 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 <h3>Ablauf in drei Schritten</h3>
 <ol>
   <li><strong>Kurzes Vorgespräch:</strong> Wir klären in 15 Minuten unverbindlich, ob der Check zu eurer Situation passt.</li>
-  <li><strong>Bestandsaufnahme:</strong> Strukturierter Blick auf eure IT-Landschaft — gemeinsam mit dir und gern auch eurem bisherigen IT-Dienstleister.</li>
+  <li><strong>Bestandsaufnahme:</strong> Strukturierter Blick auf eure IT-Landschaft — gemeinsam mit dir und gern auch eurem bisherigen IT-Dienstleister oder internen IT-Verantwortlichen.</li>
   <li><strong>Auswertung &amp; Maßnahmenplan:</strong> Ein klarer, priorisierter Bericht ohne Fachchinesisch, den ihr direkt selbst oder mit eurem Dienstleister abarbeiten könnt.</li>
 </ol>
 
 <div class="price-box">
-  <p><strong>2.850 € Endpreis</strong> (Kleinunternehmerregelung gem. § 19 UStG, keine Umsatzsteuer). Für gemeinnützige Vereine und Initiativen spreche ich gern über Sonderkonditionen.</p>
+  <p><strong>2.850 € Endpreis ohne zusätzliche Mehrwertsteuer (Brutto = Netto)</strong> gemäß Kleinunternehmerregelung (§ 19 UStG) — kein 19-%-Aufschlag, was besonders für Vereine, Stiftungen, Gemeinden und Heilberufe ohne Vorsteuerabzug ins Gewicht fällt. Für gemeinnützige Organisationen spreche ich gern zusätzlich über Sonderkonditionen.</p>
 </div>
 
 <div class="cta-row">
   <a class="btn-primary" href="#kontakt">Unverbindlich anfragen</a>
   <a class="btn-secondary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Kennenlernen buchen</a>
+  <button type="button" class="print-link" data-print>Seite als A4-Übersicht drucken / als PDF speichern</button>
 </div>
 </section>
 
@@ -67,6 +74,10 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
   <li><strong>KI pragmatisch einführen:</strong> Auswahl sauberer Geschäftstarife, klare Leitplanken fürs Team und realistische Einschätzung von Nutzen und Grenzen.</li>
   <li><strong>Begleitung bei der Umsetzung:</strong> Ich übernehme keinen laufenden Tages-Support, helfe aber gern bei der Auswahl passender IT-Dienstleister und der fachlichen Einordnung von Angeboten und Ergebnissen.</li>
 </ul>
+
+<div class="card-cta">
+  <a href="#kontakt">Thema unverbindlich anfragen →</a>
+</div>
 </section>
 
 <section class="section-card" id="ki-entwicklung">
@@ -82,6 +93,10 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
   <li><strong>KI-gestütztes Privatarchiv:</strong> Erschließung eines rund 250 GB großen Nachlasses aus unterschiedlichsten Quellen — Gedichte, Prosa, Briefe, E-Mails, Verträge, Facebook-Texte, Ton- und Filmaufnahmen sowie Fotos. Das System verbindet strukturierte Suche und Transkription mit gelernten Vorlieben, Stilmerkmalen und Eigenheiten des Werks. Gekoppelt an starke KI-Modelle über <strong>MCP</strong> entsteht daraus ein quellenbasierter KI-Fachexperte für Recherche und Redaktion — mit menschlicher Prüfung vor jeder Veröffentlichung.</li>
   <li><strong>Mehrsprachige Werkausgabe <a href="https://boris.schapiro.org/" target="_blank" rel="noopener">boris.schapiro.org</a>:</strong> Schnelle, datensparsame und mehrsprachige statische Website (Hugo auf Cloudflare) mit Volltextsuche sowie klarer Trennung zwischen privatem Archiv und öffentlichem Webauftritt.</li>
 </ul>
+
+<div class="card-cta">
+  <a href="#kontakt">Projektidee kurz besprechen →</a>
+</div>
 </section>
 
 <section class="section-card" id="open-source">
@@ -95,7 +110,7 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
   <li><strong>Linux &amp; Betrieb:</strong> <em>Rsync Backup Made Easy (rbme)</em>, <em>Kiosk Browser</em> sowie weitere Werkzeuge für Automatisierung, Backup und zuverlässigen Betrieb auf <a href="https://github.com/schlomo" target="_blank" rel="noopener">github.com/schlomo</a>.</li>
 </ul>
 
-<p>Einen Überblick über Fachartikel (u. a. im <em>iX</em>-Magazin) und Vorträge gibt es auf der <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationsliste</a>; die Grundgedanken hinter meiner Arbeit fassen meine <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a> zusammen.</p>
+<p>Mehr zu meiner Arbeitsweise, meinen Fachartikeln (u. a. im <em>iX</em>-Magazin) und Vorträgen findest du im <a href="https://schlomo.schapiro.org" target="_blank" rel="noopener">Blog</a>, in der <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationsliste</a> sowie bei meinen <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a>.</p>
 </section>
 
 <section class="section-card" id="rear">
@@ -120,13 +135,32 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
 <span class="section-eyebrow">Kurz &amp; direkt</span>
 <h2>Kontakt</h2>
 
-<p>Schreib mir einfach eine kurze E-Mail oder buche direkt ein kurzes Kennenlerngespräch — wir klären in ein paar Minuten unverbindlich, wobei ich euch sinnvoll helfen kann.</p>
+<p>Ruf mich einfach kurz an oder schreib mir zwei, drei Sätze zu deiner Situation. Wir klären in 15 Minuten am Telefon, ob und wie ich dir sinnvoll helfen kann – direkt mit mir, ohne Verkaufspräsentation.</p>
 
-<ul>
-  <li><strong>E-Mail:</strong> <a href="mailto:schlomo+consulting@schapiro.org">schlomo+consulting@schapiro.org</a></li>
-  <li><strong>Termin direkt buchen:</strong> <a href="https://go.schapiro.org/meet" target="_blank" rel="noopener">go.schapiro.org/meet</a></li>
-  <li><strong>Standort:</strong> Berlin — vor Ort im Raum Berlin oder per Videokonferenz.</li>
-</ul>
+<div class="contact-controls">
+  <div class="contact-item">
+    <div class="contact-actions">
+      <a class="btn-primary" href="tel:+491707537260">Anrufen: +49 170 7537260</a>
+      <button type="button" class="copy-btn" data-copy="+49 170 7537260">Nummer kopieren</button>
+    </div>
+    <span class="contact-hint">Auch per Signal / WhatsApp erreichbar</span>
+  </div>
 
-<p>Vollständige Angaben und Hinweise zum Datenschutz stehen im <a href="https://www.schapiro.org/impressum" target="_blank" rel="noopener">Impressum</a>. Diese Website ist rein statisch, lädt keine externen Schriften, setzt keine Cookies und nutzt kein Tracking.</p>
+  <div class="contact-item">
+    <div class="contact-actions">
+      <a class="btn-secondary" href="mailto:schlomo+consulting@schapiro.org?subject=Anfrage%20IT-Beratung">E-Mail schreiben</a>
+      <button type="button" class="copy-btn" data-copy="schlomo+consulting@schapiro.org">Adresse kopieren</button>
+    </div>
+    <span class="contact-hint">schlomo+consulting@schapiro.org</span>
+  </div>
+
+  <div class="contact-item">
+    <div class="contact-actions">
+      <a class="btn-secondary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Kennenlernen direkt buchen</a>
+    </div>
+    <span class="contact-hint">Standort Berlin — vor Ort im Raum Berlin oder per Videokonferenz</span>
+  </div>
+</div>
+
+<p class="contact-legal">Vollständige Angaben und Hinweise zum Datenschutz stehen im <a href="https://www.schapiro.org/impressum/" target="_blank" rel="noopener">Impressum</a>. Diese Website ist rein statisch, lädt keine externen Schriften, setzt keine Cookies und nutzt kein Tracking.</p>
 </section>
