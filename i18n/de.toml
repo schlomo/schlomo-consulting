@@ -1,0 +1,38 @@
+[skip_to_content]
+other = "Zum Inhalt springen"
+
+[nav_aria]
+other = "Abschnitte"
+
+[nav_it_check]
+other = "IT-Check kompakt"
+
+[nav_sparring]
+other = "Zweitmeinung"
+
+[nav_ai]
+other = "KI-Entwicklung"
+
+[nav_oss]
+other = "Open Source"
+
+[nav_rear]
+other = "ReaR"
+
+[nav_contact]
+other = "Kontakt"
+
+[footer_homepage]
+other = "Blog & Publikationen"
+
+[footer_impressum]
+other = "Impressum & Datenschutz"
+
+[not_found_title]
+other = "Seite nicht gefunden"
+
+[not_found_text]
+other = "Diese Adresse gibt es hier nicht (mehr)."
+
+[not_found_button]
+other = "Zur Startseite"

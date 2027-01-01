@@ -1,0 +1,27 @@
+{
+  // Deploy config for Cloudflare Workers Static Assets.
+  // Single source of truth for deployment — the Cloudflare dashboard only
+  // holds the Git repository connection.
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  "name": "schlomo-consulting",
+  "compatibility_date": "2027-01-01",
+
+  // Custom domain on the Cloudflare-managed schapiro.org zone.
+  "routes": [
+    { "pattern": "consulting.schlomo.schapiro.org", "custom_domain": true }
+  ],
+
+  // Disable the default *.workers.dev production URL so the custom domain
+  // is the only public production surface.
+  "workers_dev": false,
+
+  // Keep version preview URLs enabled for PR / non-production branch builds.
+  "preview_urls": true,
+
+  "assets": {
+    "directory": "public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

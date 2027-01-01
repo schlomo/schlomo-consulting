@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
+
+<head>
+    {{- partial "head-common.html" (dict "page" .) }}
+    {{- /* Color palette from [params.colors] in hugo.toml, then content-hashed stylesheet */}}
+    {{- $palette := "" }}
+    {{- range $name, $value := site.Params.colors }}{{ $palette = printf "%s--%s:%s;" $palette $name $value }}{{ end }}
+    <style>{{ printf ":root{%s}" $palette | safeCSS }}</style>
+    {{- with resources.Get "css/style.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end }}
+</head>
+
+<body>
+    <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
+
+    <site-header>
+        {{- partial "language-switcher.html" . }}
+        <h1><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
+        {{- if .IsHome }}
+        <nav class="jump-nav" aria-label="{{ i18n "nav_aria" }}">
+            <a href="#it-check">{{ i18n "nav_it_check" }}</a>
+            <a href="#zweitmeinung">{{ i18n "nav_sparring" }}</a>
+            <a href="#ki-entwicklung">{{ i18n "nav_ai" }}</a>
+            <a href="#open-source">{{ i18n "nav_oss" }}</a>
+            <a href="#rear">{{ i18n "nav_rear" }}</a>
+            <a href="#kontakt">{{ i18n "nav_contact" }}</a>
+        </nav>
+        {{- end }}
+    </site-header>
+
+    <main id="main">
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    <site-footer>
+        <footer-left>
+            <a href="{{ .Site.Params.homepage }}" target="_blank" rel="noopener">{{ i18n "footer_homepage" }}</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/schlomo" target="_blank" rel="noopener">GitHub</a>
+        </footer-left>
+        <footer-right>
+            <a href="{{ .Site.Params.impressumUrl }}" target="_blank" rel="noopener">{{ i18n "footer_impressum" }}</a>
+        </footer-right>
+    </site-footer>
+</body>
+
+</html>

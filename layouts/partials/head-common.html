@@ -1,0 +1,62 @@
+{{- $page := .page -}}
+{{- $isError := eq $page.Kind "404" -}}
+{{- $title := cond $page.IsHome $page.Site.Title (printf "%s | %s" $page.Title $page.Site.Params.siteName) -}}
+{{- $description := $page.Site.Params.description -}}
+{{- with $page.Description }}{{ $description = . }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+{{- if or $isError (ne hugo.Environment "production") }}
+<meta name="robots" content="noindex">
+{{- end }}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{- if not $isError }}
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ $page.Site.Params.author }}">
+<meta name="application-name" content="{{ $page.Site.Params.siteName }}">
+<link rel="canonical" href="{{ $page.Permalink }}">
+{{- range $page.AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ $page.Site.BaseURL }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $page.Site.Params.siteName }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $page.Permalink }}">
+{{- with $page.Site.Params.ogLocale }}
+<meta property="og:locale" content="{{ . }}">
+{{- end }}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+
+{{- if $page.IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ $page.Site.Params.siteName }}",
+  "alternateName": "{{ $page.Site.Title }}",
+  "description": "{{ $description }}",
+  "url": "{{ $page.Site.BaseURL }}",
+  "inLanguage": "{{ $page.Site.Language.Lang }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ $page.Site.Params.author }}",
+    "url": "{{ $page.Site.Params.homepage }}",
+    "sameAs": [
+      "https://github.com/schlomo",
+      "https://floss.social/@schlomo",
+      "https://www.youtube.com/@schlomoschapiroorg",
+      "https://www.linkedin.com/in/schlomo"
+    ]
+  }
+}
+</script>
+{{- end }}
+{{- end }}
