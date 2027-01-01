@@ -19,6 +19,10 @@
   // Keep version preview URLs enabled for PR / non-production branch builds.
   "preview_urls": true,
 
+  // Required by `npx wrangler preview` (Cloudflare Worker Previews).
+  // Assets and compatibility settings are inherited from the top level.
+  "previews": {},
+
   "assets": {
     "directory": "public",
     "html_handling": "auto-trailing-slash",
