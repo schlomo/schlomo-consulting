@@ -16,7 +16,10 @@
     <a class="skip-link" href="#main">{{ i18n "skip_to_content" }}</a>
 
     <site-header>
-        {{- partial "language-switcher.html" . }}
+        <div class="header-top">
+            {{- partial "language-switcher.html" . }}
+            <span class="bsd" lang="he" dir="rtl" aria-hidden="true">בס״ד</span>
+        </div>
         <h1><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></h1>
         {{- if .IsHome }}
         <nav class="jump-nav" aria-label="{{ i18n "nav_aria" }}">
