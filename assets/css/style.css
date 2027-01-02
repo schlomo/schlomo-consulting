@@ -639,19 +639,19 @@ site-footer a:hover {
     }
 }
 
-/* Print / A4 PDF Stylesheet for Word-of-Mouth Forwarding */
+/* Print / A4 PDF Stylesheet */
 @media print {
     @page {
         size: A4;
-        margin: 14mm 16mm;
+        margin: 10mm 12mm;
     }
 
     body {
         background: var(--surface);
         max-width: none;
         padding: 0;
-        font-size: 10.5pt;
-        line-height: 1.45;
+        font-size: 9pt;
+        line-height: 1.32;
     }
 
     .skip-link,
@@ -665,9 +665,17 @@ site-footer a:hover {
         display: none !important;
     }
 
+    site-header {
+        margin-bottom: 0.45rem;
+    }
+
+    .header-top {
+        margin-bottom: 0.1rem;
+    }
+
     h1 {
-        font-size: 18pt;
-        margin-bottom: 0.5rem;
+        font-size: 15pt;
+        margin-bottom: 0.25rem;
     }
 
     h1 a {
@@ -677,30 +685,96 @@ site-footer a:hover {
     }
 
     h2 {
-        font-size: 13.5pt;
-        margin-bottom: 0.5rem;
+        font-size: 11.5pt;
+        margin-bottom: 0.35rem;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    h3 {
+        font-size: 10pt;
+        margin: 0.55rem 0 0.25rem 0;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    p {
+        margin-bottom: 0.45rem;
+    }
+
+    .section-eyebrow {
+        font-size: 7pt;
+        margin-bottom: 0.2rem;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .pill-badge {
+        padding: 0.12rem 0.55rem;
+        font-size: 7pt;
+        margin-bottom: 0.3rem;
     }
 
     .intro-lead,
     .section-card {
         box-shadow: none;
-        padding: 0.9rem 1.1rem;
-        margin-bottom: 0.9rem;
+        padding: 0.55rem 0.8rem;
+        margin-bottom: 0.55rem;
+        border-radius: 6px;
+        overflow: visible;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .section-card::before {
+        display: none;
+    }
+
+    .intro-lead {
+        font-size: 9pt;
+    }
+
+    .intro-heading {
+        font-size: 9.8pt;
+        margin-bottom: 0.35rem;
+    }
+
+    .intro-portrait {
+        width: 76px;
+        height: 76px;
+        margin: 0 0 0.35rem 0.85rem;
         border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .audience-note {
+        padding: 0.45rem 0.65rem;
+        font-size: 8.6pt;
+        margin: 0.4rem 0 0.55rem 0;
+        border-radius: 6px;
         break-inside: avoid;
         page-break-inside: avoid;
     }
 
-    .intro-portrait {
-        width: 110px;
-        height: 110px;
-        box-shadow: none;
+    .section-card ul,
+    .section-card ol {
+        margin: 0.3rem 0 0.45rem 1.15rem;
+    }
+
+    .section-card li {
+        margin-bottom: 0.22rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
     .topic-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 0.6rem;
-        margin: 0.75rem 0;
+        gap: 0.4rem;
+        margin: 0.45rem 0 0.55rem 0;
+    }
+
+    .topic-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 
     .topic-tile,
@@ -708,14 +782,45 @@ site-footer a:hover {
     .contact-item {
         break-inside: avoid;
         page-break-inside: avoid;
-        padding: 0.6rem 0.75rem;
+        padding: 0.42rem 0.6rem;
+        border-radius: 6px;
+    }
+
+    .topic-tile strong {
+        font-size: 8.8pt;
+        margin-bottom: 0.12rem;
+    }
+
+    .topic-tile p {
+        font-size: 8.4pt;
+    }
+
+    .price-box {
+        margin-top: 0.5rem;
+        border-left-width: 3px;
+    }
+
+    .contact-controls {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.4rem;
+        margin: 0.45rem 0 0.5rem 0;
+    }
+
+    .contact-actions {
+        gap: 0.35rem;
+    }
+
+    .contact-hint,
+    .contact-legal {
+        font-size: 8pt;
     }
 
     .btn-primary,
     .btn-secondary {
         box-shadow: none;
         border-width: 1px;
-        padding: 0.25rem 0.6rem;
+        padding: 0.18rem 0.5rem;
+        font-size: 8.4pt;
         color: var(--text-color);
         background: var(--surface);
         border-color: var(--border);
@@ -723,11 +828,85 @@ site-footer a:hover {
 
     .print-meta {
         display: block;
-        margin-top: 1rem;
-        padding-top: 0.6rem;
+        margin-top: 0.65rem;
+        padding-top: 0.45rem;
         border-top: 1px solid var(--border);
-        font-size: 9pt;
+        font-size: 8pt;
         color: var(--text-light);
         text-align: center;
+    }
+
+    /* Distilled single-page A4 handout triggered from the IT-Check print button */
+    body.print-it-check {
+        font-size: 9.8pt;
+        line-height: 1.4;
+    }
+
+    body.print-it-check .page-content > :not(#it-check) {
+        display: none !important;
+    }
+
+    body.print-it-check site-header {
+        margin-bottom: 0.65rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    body.print-it-check h1 {
+        font-size: 16.5pt;
+    }
+
+    body.print-it-check #it-check {
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    body.print-it-check #it-check h2 {
+        font-size: 14.5pt;
+        margin-bottom: 0.5rem;
+    }
+
+    body.print-it-check #it-check h3 {
+        font-size: 11pt;
+        margin: 0.75rem 0 0.35rem 0;
+    }
+
+    body.print-it-check #it-check p {
+        margin-bottom: 0.6rem;
+    }
+
+    body.print-it-check .audience-note {
+        font-size: 9.4pt;
+        padding: 0.55rem 0.75rem;
+        margin: 0.55rem 0 0.7rem 0;
+    }
+
+    body.print-it-check .topic-grid {
+        gap: 0.55rem;
+        margin: 0.6rem 0 0.75rem 0;
+    }
+
+    body.print-it-check .topic-tile {
+        padding: 0.55rem 0.75rem;
+    }
+
+    body.print-it-check .topic-tile strong {
+        font-size: 9.6pt;
+    }
+
+    body.print-it-check .topic-tile p {
+        font-size: 9.1pt;
+    }
+
+    body.print-it-check .price-box {
+        margin-top: 0.75rem;
+        padding: 0.65rem 0.85rem;
+    }
+
+    body.print-it-check .print-meta {
+        margin-top: 0.9rem;
+        padding-top: 0.55rem;
+        font-size: 8.5pt;
     }
 }

@@ -59,7 +59,7 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwic
 <div class="cta-row">
   <a class="btn-primary" href="#kontakt">Anfragen</a>
   <a class="btn-secondary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen</a>
-  <button type="button" class="print-link" data-print>Als A4-Übersicht drucken / PDF</button>
+  <button type="button" class="print-link" data-print="it-check">IT-Check kompakt als A4-Blatt drucken / PDF</button>
 </div>
 </section>
 
