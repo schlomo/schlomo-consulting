@@ -51,7 +51,7 @@
         </footer-right>
     </site-footer>
 
-    <p class="print-meta">https://consulting.schlomo.schapiro.org/ · Tel.: +49 170 7537260 · E-Mail: schlomo+consulting@schapiro.org</p>
+    <p class="print-meta">Schlomo Schapiro · https://consulting.schlomo.schapiro.org/ · Tel.: +49 170 7537260 · E-Mail: schlomo+consulting@schapiro.org · Videokonferenz: https://go.schapiro.org/meet</p>
 
     <script>
     document.addEventListener("click", function (e) {
@@ -65,7 +65,17 @@
         });
         return;
       }
-      if (e.target.closest("[data-print]")) {
+      var printBtn = e.target.closest("[data-print]");
+      if (printBtn) {
+        var scope = printBtn.getAttribute("data-print");
+        if (scope === "it-check") {
+          document.body.classList.add("print-it-check");
+          var cleanup = function () {
+            document.body.classList.remove("print-it-check");
+            window.removeEventListener("afterprint", cleanup);
+          };
+          window.addEventListener("afterprint", cleanup);
+        }
         window.print();
       }
     });
