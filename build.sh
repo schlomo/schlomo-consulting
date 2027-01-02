@@ -37,6 +37,7 @@ else
   hugo_args+=(--environment development)
 fi
 
+node bin/prepare-og-assets.mjs
 hugo "${hugo_args[@]}"
 
 if "$production"; then

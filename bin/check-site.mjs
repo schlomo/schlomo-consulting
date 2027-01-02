@@ -140,10 +140,24 @@ for (const file of htmlFiles) {
     if (!links.some((l) => l.rel === "canonical" && /^https?:\/\//i.test(l.href || ""))) {
       fail(`${rel}: missing absolute canonical link`);
     }
-    for (const prop of ["og:title", "og:description", "og:url"]) {
+    for (const prop of ["og:title", "og:description", "og:url", "og:image"]) {
       if (!metas.some((m) => m.property?.toLowerCase() === prop && m.content)) {
         fail(`${rel}: missing Open Graph tag ${prop}`);
       }
+    }
+    const ogImg = metas.find((m) => m.property?.toLowerCase() === "og:image" && m.content);
+    if (ogImg) {
+      try {
+        const ogPath = new URL(ogImg.content).pathname;
+        if (!targetExists(ogPath)) {
+          fail(`${rel}: og:image target '${ogPath}' does not exist in ${siteDir}`);
+        }
+      } catch {
+        fail(`${rel}: og:image '${ogImg.content}' is not a valid absolute URL`);
+      }
+    }
+    if (!metas.some((m) => m.name?.toLowerCase() === "twitter:image" && m.content)) {
+      fail(`${rel}: missing twitter:image meta tag`);
     }
   }
 

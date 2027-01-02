@@ -4,3 +4,4 @@ resources/_gen/
 .wrangler/
 .cache/
 node_modules/
+assets/og-gen/

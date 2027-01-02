@@ -1,0 +1,86 @@
+{{- /*
+  Auto-generated Open Graph / Twitter social preview image (1200x630 JPG).
+  Built natively by Hugo at build time from:
+    - [params.colors] in hugo.toml (single source of truth, zero hard-coded colors)
+    - site.Params.siteName, site.Title, site.Params.description, site.BaseURL
+    - assets/og-gen/ (populated by bin/prepare-og-assets.mjs from static/images/schlomo-portrait.svg)
+
+  Returns the fingerprinted image resource; call via partialCached "og-image.html" .
+*/ -}}
+{{- $W := 1200 }}{{- $H := 630 }}
+{{- $c := site.Params.colors }}
+{{- $bg := index $c "background" }}
+{{- $surface := index $c "surface" }}
+{{- $primary := index $c "primary-color" }}
+{{- $secondary := index $c "secondary-color" }}
+{{- $text := index $c "text-color" }}
+{{- $muted := index $c "text-light" }}
+{{- $border := index $c "border" }}
+
+{{- $px := resources.Get "og-gen/pixel.png" }}
+{{- $circleMask := resources.Get "og-gen/circle-mask.png" }}
+{{- $ringMask := resources.Get "og-gen/ring-mask.png" }}
+{{- $fontBold := resources.Get "og-gen/font-bold.ttf" }}
+{{- $fontReg := resources.Get "og-gen/font-regular.ttf" }}
+
+{{- /* Base canvas + top accent bar + framed card, all in [params.colors] */ -}}
+{{- $canvas := ($px | images.Filter (images.Padding 0 $W $H 0 $bg)).Crop (printf "%dx%d BottomRight" $W $H) }}
+{{- $bar := ($px | images.Filter (images.Padding 0 $W 10 0 $primary)).Crop (printf "%dx10 BottomRight" $W) }}
+{{- $card := ($px | images.Filter (images.Padding 0 1100 530 0 $surface)).Crop "1100x530 BottomRight" | images.Filter (images.Padding 2 2 2 2 $border) }}
+{{- $ring := ($px | images.Filter (images.Padding 0 312 312 0 $secondary)).Crop "312x312 BottomRight" | images.Filter (images.Mask $ringMask) }}
+{{- $portrait := (resources.Get "og-gen/portrait.jpg").Fill "300x300 Center" | images.Filter (images.Mask $circleMask) }}
+
+{{- /* Text content from hugo.toml */ -}}
+{{- $eyebrow := site.Params.ogEyebrow | default "IT-BERATUNG · OPEN SOURCE · KI" }}
+{{- $siteName := site.Params.siteName | default "Schlomo Schapiro" }}
+{{- $titleParts := split site.Title ": " }}
+{{- $subtitle := cond (gt (len $titleParts) 1) (index $titleParts 1) (site.Params.ogSubtitle | default site.Title) }}
+{{- $host := (urls.Parse site.BaseURL).Host }}
+
+{{- /* Word-wrap description cleanly to ~50 chars/line (max 4 lines) */ -}}
+{{- $words := split (site.Params.description | default "") " " }}
+{{- $lines := slice }}
+{{- $cur := "" }}
+{{- range $words }}
+  {{- $cand := cond (eq $cur "") . (printf "%s %s" $cur .) }}
+  {{- if and (gt (strings.RuneCount $cand) 50) (ne $cur "") }}
+    {{- $lines = $lines | append $cur }}
+    {{- $cur = . }}
+  {{- else }}
+    {{- $cur = $cand }}
+  {{- end }}
+{{- end }}
+{{- if ne $cur "" }}{{ $lines = $lines | append $cur }}{{ end }}
+{{- $descText := delimit (first 4 $lines) "\n" }}
+
+{{- $x := 98 }}
+{{- $eyebrowOpts := dict "size" 22 "color" $secondary "x" $x "y" 108 }}
+{{- $nameOpts := dict "size" 56 "color" $primary "x" $x "y" 154 }}
+{{- $subOpts := dict "size" 34 "color" $text "x" $x "y" 228 }}
+{{- $descOpts := dict "size" 25 "color" $muted "x" $x "y" 296 "linespacing" 13 }}
+{{- $hostOpts := dict "size" 24 "color" $secondary "x" $x "y" 506 }}
+
+{{- with $fontBold }}
+  {{- $eyebrowOpts = merge $eyebrowOpts (dict "font" .) }}
+  {{- $nameOpts = merge $nameOpts (dict "font" .) }}
+  {{- $subOpts = merge $subOpts (dict "font" .) }}
+  {{- $hostOpts = merge $hostOpts (dict "font" .) }}
+{{- end }}
+{{- with $fontReg }}
+  {{- $descOpts = merge $descOpts (dict "font" .) }}
+{{- end }}
+
+{{- $filters := slice
+  (images.Overlay $bar 0 0)
+  (images.Overlay $card 48 48)
+  (images.Overlay $ring 802 159)
+  (images.Overlay $portrait 808 165)
+  (images.Text $eyebrow $eyebrowOpts)
+  (images.Text $siteName $nameOpts)
+  (images.Text $subtitle $subOpts)
+  (images.Text $descText $descOpts)
+  (images.Text $host $hostOpts)
+}}
+
+{{- $img := ($canvas | images.Filter $filters).Process "jpg q90" }}
+{{- return (resources.Copy "images/og-image.jpg" $img | fingerprint) }}

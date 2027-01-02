@@ -14,4 +14,5 @@ hugo_version_output="$(hugo version)"
   echo "warning: hugo on PATH ($hugo_version_output) does not match pinned v${pinned_version} (see bin/hugo-version)" >&2
 }
 
+node bin/prepare-og-assets.mjs
 exec hugo server "$@"
