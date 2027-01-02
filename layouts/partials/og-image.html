@@ -2,13 +2,14 @@
   Auto-generated Open Graph / Twitter social preview image (1200x630 JPG).
   Built natively by Hugo at build time from:
     - [params.colors] in hugo.toml (single source of truth, zero hard-coded colors)
-    - site.Params.siteName, site.Title, site.Params.description, site.BaseURL
+    - Page title/subtitle and description (falling back to site params)
     - assets/og-gen/ (populated by bin/prepare-og-assets.mjs from static/images/schlomo-portrait.svg)
 
-  Returns the fingerprinted image resource; call via partialCached "og-image.html" .
+  Returns the fingerprinted image resource; call via partialCached "og-image.html" $page $page.RelPermalink.
 */ -}}
+{{- $page := . -}}
 {{- $W := 1200 }}{{- $H := 630 }}
-{{- $c := site.Params.colors }}
+{{- $c := $page.Site.Params.colors }}
 {{- $bg := index $c "background" }}
 {{- $surface := index $c "surface" }}
 {{- $primary := index $c "primary-color" }}
@@ -30,14 +31,17 @@
 {{- $ring := ($px | images.Filter (images.Padding 0 312 312 0 $secondary)).Crop "312x312 BottomRight" | images.Filter (images.Mask $ringMask) }}
 {{- $portrait := (resources.Get "og-gen/portrait.jpg").Fill "300x300 Center" | images.Filter (images.Mask $circleMask) }}
 
-{{- /* Text content from hugo.toml */ -}}
-{{- $siteName := site.Params.siteName | default "Schlomo Schapiro" }}
-{{- $titleParts := split site.Title ": " }}
-{{- $subtitle := cond (gt (len $titleParts) 1) (index $titleParts 1) (site.Params.ogSubtitle | default site.Title) }}
-{{- $host := (urls.Parse site.BaseURL).Host }}
+{{- /* Text content from page / hugo.toml */ -}}
+{{- $siteName := $page.Site.Params.siteName | default "Schlomo Schapiro" }}
+{{- $titleParts := split $page.Site.Title ": " }}
+{{- $homeSub := cond (gt (len $titleParts) 1) (index $titleParts 1) ($page.Site.Params.ogSubtitle | default $page.Site.Title) }}
+{{- $subtitle := cond $page.IsHome $homeSub ($page.Params.ogSubtitle | default $page.Title) }}
+{{- $host := (urls.Parse $page.Site.BaseURL).Host }}
+{{- $rawDesc := $page.Site.Params.description | default "" }}
+{{- with $page.Description }}{{ $rawDesc = . }}{{ end }}
 
 {{- /* Word-wrap description cleanly to ~46 chars/line (max 4 lines) */ -}}
-{{- $words := split (site.Params.description | default "") " " }}
+{{- $words := split $rawDesc " " }}
 {{- $lines := slice }}
 {{- $cur := "" }}
 {{- range $words }}
@@ -78,5 +82,7 @@
   (images.Text $host $hostOpts)
 }}
 
+{{- $trimmed := strings.Trim $page.RelPermalink "/" -}}
+{{- $slug := cond (eq $trimmed "") "home" (replace $trimmed "/" "-") -}}
 {{- $img := ($canvas | images.Filter $filters).Process "jpg q90" }}
-{{- return (resources.Copy "images/og-image.jpg" $img | fingerprint) }}
+{{- return (resources.Copy (printf "images/og-%s-%s.jpg" $page.Language.Lang $slug) $img | fingerprint) }}

@@ -2,25 +2,28 @@
 other = "Zum Inhalt springen"
 
 [nav_aria]
-other = "Abschnitte"
+other = "Navigation"
+
+[nav_home]
+other = "← Übersicht"
 
 [nav_it_check]
-other = "IT-Check kompakt"
+other = "IT-Check"
 
 [nav_sparring]
 other = "Zweitmeinung"
 
 [nav_ai]
-other = "KI-Entwicklung"
-
-[nav_oss]
-other = "Open Source"
-
-[nav_rear]
-other = "ReaR"
+other = "KI-Archive"
 
 [nav_contact]
-other = "Kontakt aufnehmen"
+other = "Kontakt"
+
+[nav_book_call]
+other = "15 Min. buchen"
+
+[footer_oss]
+other = "Open Source & ReaR"
 
 [footer_homepage]
 other = "Blog & Publikationen"

@@ -27,10 +27,14 @@
     <nav class="jump-nav" aria-label="{{ i18n "nav_aria" }}">
         <a href="#it-check">{{ i18n "nav_it_check" }}</a>
         <a href="#zweitmeinung">{{ i18n "nav_sparring" }}</a>
-        <a href="#ki-entwicklung">{{ i18n "nav_ai" }}</a>
-        <a href="#open-source">{{ i18n "nav_oss" }}</a>
-        <a href="#rear">{{ i18n "nav_rear" }}</a>
+        <a href="#ki-archive">{{ i18n "nav_ai" }}</a>
         <a class="nav-cta" href="#kontakt">{{ i18n "nav_contact" }}</a>
+    </nav>
+    {{- else if ne .Kind "404" }}
+    <nav class="jump-nav" aria-label="{{ i18n "nav_aria" }}">
+        <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "nav_home" }}</a>
+        <a href="{{ "open-source/" | relLangURL }}"{{ if eq .RelPermalink ("open-source/" | relLangURL) }} aria-current="page"{{ end }}>{{ i18n "footer_oss" }}</a>
+        <a class="nav-cta" href="{{ .Site.Params.meetingUrl }}" target="_blank" rel="noopener">{{ i18n "nav_book_call" }}</a>
     </nav>
     {{- end }}
 
@@ -40,6 +44,8 @@
 
     <site-footer>
         <footer-left>
+            <a href="{{ "open-source/" | relLangURL }}">{{ i18n "footer_oss" }}</a>
+            <span aria-hidden="true">·</span>
             <a href="{{ .Site.Params.homepage }}" target="_blank" rel="noopener">{{ i18n "footer_homepage" }}</a>
             <span aria-hidden="true">·</span>
             <a href="https://github.com/schlomo" target="_blank" rel="noopener">GitHub</a>
@@ -47,11 +53,11 @@
             <a href="https://www.linkedin.com/in/schlomo" target="_blank" rel="noopener">LinkedIn</a>
         </footer-left>
         <footer-right>
-            <a href="{{ .Site.Params.impressumUrl }}" target="_blank" rel="noopener">{{ i18n "footer_impressum" }}</a>
+            <a href="{{ "impressum/" | relLangURL }}">{{ i18n "footer_impressum" }}</a>
         </footer-right>
     </site-footer>
 
-    <p class="print-meta">Schlomo Schapiro · https://consulting.schlomo.schapiro.org/ · Tel.: +49 170 7537260 · E-Mail: schlomo+consulting@schapiro.org · Videokonferenz: https://go.schapiro.org/meet</p>
+    <p class="print-meta">Schlomo Schapiro · {{ .Site.Params.address.street }}, {{ .Site.Params.address.postalCode }} {{ .Site.Params.address.locality }} · {{ .Site.BaseURL }} · Tel.: {{ .Site.Params.phone }} · E-Mail: {{ .Site.Params.email }} · Videokonferenz: {{ .Site.Params.meetingUrl }}</p>
 
     <script>
     document.addEventListener("click", function (e) {

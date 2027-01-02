@@ -3,13 +3,22 @@
 {{- $title := cond $page.IsHome $page.Site.Title (printf "%s | %s" $page.Title $page.Site.Params.siteName) -}}
 {{- $description := $page.Site.Params.description -}}
 {{- with $page.Description }}{{ $description = . }}{{ end -}}
+{{- /* Generate 48x48 PNG (for /favicon.ico + Google Search) and 180x180 apple-touch-icon from single-source portrait */ -}}
+{{- $portraitSrc := resources.Get "og-gen/portrait.jpg" -}}
+{{- $mask48 := resources.Get "og-gen/circle-mask-48.png" -}}
+{{- $mask180 := resources.Get "og-gen/circle-mask-180.png" -}}
+{{- $fav48 := ((($portraitSrc.Fill "48x48 Center").Process "png") | images.Filter (images.Mask $mask48)) | resources.Copy "favicon-48.png" -}}
+{{- $appleIcon := ((($portraitSrc.Fill "180x180 Center").Process "png") | images.Filter (images.Mask $mask180)) | resources.Copy "apple-touch-icon.png" -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 {{- if or $isError (ne hugo.Environment "production") }}
 <meta name="robots" content="noindex">
 {{- end }}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ $fav48.RelPermalink }}" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="{{ $appleIcon.RelPermalink }}">
 {{- if not $isError }}
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ $page.Site.Params.author }}">
@@ -21,7 +30,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ $page.Site.BaseURL }}">
 
 <!-- Open Graph -->
-{{- $og := partialCached "og-image.html" $page }}
+{{- $og := partialCached "og-image.html" $page $page.RelPermalink }}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ $page.Site.Params.siteName }}">
 <meta property="og:title" content="{{ $title }}">
@@ -43,28 +52,62 @@
 <meta name="twitter:image" content="{{ $og.Permalink }}">
 
 {{- if $page.IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "{{ $page.Site.Params.siteName }}",
-  "alternateName": "{{ $page.Site.Title }}",
-  "description": "{{ $description }}",
-  "url": "{{ $page.Site.BaseURL }}",
-  "image": "{{ $og.Permalink }}",
-  "inLanguage": "{{ $page.Site.Language.Lang }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ $page.Site.Params.author }}",
-    "url": "{{ $page.Site.Params.homepage }}",
-    "sameAs": [
-      "https://github.com/schlomo",
-      "https://floss.social/@schlomo",
-      "https://www.youtube.com/@schlomoschapiroorg",
+{{- $jsonLd := dict
+  "@context" "https://schema.org"
+  "@type" "ProfessionalService"
+  "@id" (printf "%s#service" $page.Site.BaseURL)
+  "name" $page.Site.Title
+  "alternateName" $page.Site.Params.legalBusinessName
+  "description" $description
+  "url" $page.Site.BaseURL
+  "image" $og.Permalink
+  "telephone" $page.Site.Params.phone
+  "email" $page.Site.Params.email
+  "priceRange" "€€"
+  "inLanguage" $page.Site.Language.Lang
+  "address" (dict
+    "@type" "PostalAddress"
+    "streetAddress" $page.Site.Params.address.street
+    "postalCode" $page.Site.Params.address.postalCode
+    "addressLocality" $page.Site.Params.address.locality
+    "addressCountry" $page.Site.Params.address.country
+  )
+  "areaServed" (slice
+    (dict "@type" "City" "name" "Berlin")
+    (dict "@type" "Country" "name" "Germany")
+  )
+  "founder" (dict
+    "@type" "Person"
+    "name" $page.Site.Params.author
+    "url" $page.Site.Params.homepage
+    "sameAs" (slice
+      "https://github.com/schlomo"
+      "https://floss.social/@schlomo"
+      "https://www.youtube.com/@schlomoschapiroorg"
       "https://www.linkedin.com/in/schlomo"
-    ]
-  }
-}
-</script>
+    )
+  )
+  "sameAs" (slice
+    $page.Site.Params.mapsUrl
+    $page.Site.Params.homepage
+    "https://github.com/schlomo"
+    "https://www.linkedin.com/in/schlomo"
+  )
+  "hasOfferCatalog" (dict
+    "@type" "OfferCatalog"
+    "name" "Beratungsangebote"
+    "itemListElement" (slice
+      (dict
+        "@type" "Offer"
+        "name" "IT-Check kompakt"
+        "description" "Unabhängige IT-Standortbestimmung zum Festpreis mit schriftlichem Bericht, Ampelbewertung, priorisierter To-do-Liste und persönlichem Ergebnisgespräch."
+        "price" "2850"
+        "priceCurrency" "EUR"
+        "url" (printf "%s#it-check" $page.Site.BaseURL)
+      )
+    )
+  )
+-}}
+<script type="application/ld+json">{{ $jsonLd | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{- end }}
 {{- end }}

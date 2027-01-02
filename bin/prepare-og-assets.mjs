@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Zero-dependency build-time asset preparation for Hugo's auto-generated
-// Open Graph / Twitter social preview image (layouts/partials/og-image.html).
+// Open Graph / Twitter social preview image and favicon PNGs.
 //
 // Populates assets/og-gen/ (gitignored) from single-source files:
-//   - portrait.jpg      extracted from static/images/schlomo-portrait.svg
-//   - circle-mask.png   300x300 anti-aliased circular alpha mask
-//   - ring-mask.png     312x312 anti-aliased circular border ring mask
-//   - pixel.png         1x1 opaque pixel for color-filled rectangles in Hugo
-//   - font-bold.ttf     system sans-serif bold font (optional; Hugo falls back)
-//   - font-regular.ttf  system sans-serif regular font (optional; Hugo falls back)
+//   - portrait.jpg          extracted from static/images/schlomo-portrait.svg
+//   - circle-mask.png       300x300 anti-aliased circular alpha mask (OG image)
+//   - circle-mask-48.png    48x48 anti-aliased circular alpha mask (/favicon.ico & /favicon-48.png for Google Search)
+//   - circle-mask-180.png   180x180 anti-aliased circular alpha mask (/apple-touch-icon.png)
+//   - ring-mask.png         312x312 anti-aliased circular border ring mask
+//   - pixel.png             1x1 opaque pixel for color-filled rectangles in Hugo
+//   - font-bold.ttf         system sans-serif bold font (optional; Hugo falls back)
+//   - font-regular.ttf      system sans-serif regular font (optional; Hugo falls back)
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -65,7 +67,7 @@ function makeCircleMask(size) {
   const rgba = Buffer.alloc(size * size * 4);
   const cx = (size - 1) / 2;
   const cy = (size - 1) / 2;
-  const r = size / 2 - 1;
+  const r = size / 2 - 0.5;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const dist = Math.hypot(x - cx, y - cy);
@@ -118,9 +120,11 @@ if (!m) {
 }
 fs.writeFileSync(path.join(outDir, "portrait.jpg"), Buffer.from(m[1].replace(/\s+/g, ""), "base64"));
 
-// 2. Write 1x1 pixel + circular masks
+// 2. Write 1x1 pixel + circular masks (OG card + 48x48 / 180x180 favicons)
 fs.writeFileSync(path.join(outDir, "pixel.png"), encodeRgbaPng(1, 1, Buffer.from([255, 255, 255, 255])));
 fs.writeFileSync(path.join(outDir, "circle-mask.png"), makeCircleMask(300));
+fs.writeFileSync(path.join(outDir, "circle-mask-48.png"), makeCircleMask(48));
+fs.writeFileSync(path.join(outDir, "circle-mask-180.png"), makeCircleMask(180));
 fs.writeFileSync(path.join(outDir, "ring-mask.png"), makeRingMask(312, 5));
 
 // 3. Copy a clean system sans-serif font pair if available (build-time only, never shipped)
