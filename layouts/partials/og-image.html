@@ -31,19 +31,18 @@
 {{- $portrait := (resources.Get "og-gen/portrait.jpg").Fill "300x300 Center" | images.Filter (images.Mask $circleMask) }}
 
 {{- /* Text content from hugo.toml */ -}}
-{{- $eyebrow := site.Params.ogEyebrow | default "IT-BERATUNG · OPEN SOURCE · KI" }}
 {{- $siteName := site.Params.siteName | default "Schlomo Schapiro" }}
 {{- $titleParts := split site.Title ": " }}
 {{- $subtitle := cond (gt (len $titleParts) 1) (index $titleParts 1) (site.Params.ogSubtitle | default site.Title) }}
 {{- $host := (urls.Parse site.BaseURL).Host }}
 
-{{- /* Word-wrap description cleanly to ~50 chars/line (max 4 lines) */ -}}
+{{- /* Word-wrap description cleanly to ~46 chars/line (max 4 lines) */ -}}
 {{- $words := split (site.Params.description | default "") " " }}
 {{- $lines := slice }}
 {{- $cur := "" }}
 {{- range $words }}
   {{- $cand := cond (eq $cur "") . (printf "%s %s" $cur .) }}
-  {{- if and (gt (strings.RuneCount $cand) 50) (ne $cur "") }}
+  {{- if and (gt (strings.RuneCount $cand) 46) (ne $cur "") }}
     {{- $lines = $lines | append $cur }}
     {{- $cur = . }}
   {{- else }}
@@ -54,14 +53,12 @@
 {{- $descText := delimit (first 4 $lines) "\n" }}
 
 {{- $x := 98 }}
-{{- $eyebrowOpts := dict "size" 22 "color" $secondary "x" $x "y" 108 }}
-{{- $nameOpts := dict "size" 56 "color" $primary "x" $x "y" 154 }}
-{{- $subOpts := dict "size" 34 "color" $text "x" $x "y" 228 }}
-{{- $descOpts := dict "size" 25 "color" $muted "x" $x "y" 296 "linespacing" 13 }}
-{{- $hostOpts := dict "size" 24 "color" $secondary "x" $x "y" 506 }}
+{{- $nameOpts := dict "size" 60 "color" $primary "x" $x "y" 124 }}
+{{- $subOpts := dict "size" 36 "color" $text "x" $x "y" 204 }}
+{{- $descOpts := dict "size" 26 "color" $muted "x" $x "y" 282 "linespacing" 14 }}
+{{- $hostOpts := dict "size" 25 "color" $secondary "x" $x "y" 486 }}
 
 {{- with $fontBold }}
-  {{- $eyebrowOpts = merge $eyebrowOpts (dict "font" .) }}
   {{- $nameOpts = merge $nameOpts (dict "font" .) }}
   {{- $subOpts = merge $subOpts (dict "font" .) }}
   {{- $hostOpts = merge $hostOpts (dict "font" .) }}
@@ -75,7 +72,6 @@
   (images.Overlay $card 48 48)
   (images.Overlay $ring 802 159)
   (images.Overlay $portrait 808 165)
-  (images.Text $eyebrow $eyebrowOpts)
   (images.Text $siteName $nameOpts)
   (images.Text $subtitle $subOpts)
   (images.Text $descText $descOpts)

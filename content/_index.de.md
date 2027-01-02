@@ -1,6 +1,6 @@
 ---
 title: "Schlomo Schapiro: IT-Beratung & Open Source"
-description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Open-Source-Support (ReaR, Google Workspace Add-ons)."
+description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Support für eigene Open-Source-Software."
 ---
 
 <div class="intro-lead">

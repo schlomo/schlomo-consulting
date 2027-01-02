@@ -22,7 +22,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     title = "Schlomo Schapiro: IT-Beratung & Open Source"
     weight = 1
     [languages.de.params]
-      description = "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Open-Source-Support (ReaR, Google Workspace Add-ons)."
+      description = "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Support für eigene Open-Source-Software."
       ogLocale = "de_DE"
 
   # To enable English later:
@@ -36,7 +36,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   #   title = "Schlomo Schapiro: IT Consulting & Open Source"
   #   weight = 2
   #   [languages.en.params]
-  #     description = "Independent IT consulting, custom AI development, and Open Source support (ReaR, Google Workspace Add-ons)."
+  #     description = "Independent IT consulting, custom AI development, and support for own Open Source software."
   #     ogLocale = "en_US"
 
 [params]
