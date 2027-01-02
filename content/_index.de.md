@@ -143,15 +143,15 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, maßgeschneiderte KI-E
       <a class="btn-primary" href="tel:+491707537260">Anrufen: +49 170 7537260</a>
       <button type="button" class="copy-btn" data-copy="+49 170 7537260">Nummer kopieren</button>
     </div>
-    <span class="contact-hint">Telefonisch oder per WhatsApp erreichbar</span>
   </div>
 
   <div class="contact-item">
     <div class="contact-actions">
-      <a class="btn-secondary" href="https://signal.me/#eu/5dWrSNN1k3w453XGXizOQ6Da0THI9yAHTDmgJ0lUbpX9lFEc5LNDkZ3hhelcATvt" target="_blank" rel="noopener">Signal schreiben</a>
+      <a class="btn-secondary" href="https://signal.me/#eu/5dWrSNN1k3w453XGXizOQ6Da0THI9yAHTDmgJ0lUbpX9lFEc5LNDkZ3hhelcATvt" target="_blank" rel="noopener">Signal</a>
+      <a class="btn-secondary" href="https://wa.me/491707537260" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn-secondary" href="https://t.me/schlomoschapiro" target="_blank" rel="noopener">Telegram (@schlomoschapiro)</a>
     </div>
-    <span class="contact-hint">Direkt-Chat über Signal oder Telegram</span>
+    <span class="contact-hint">Direkt-Chat über Signal, WhatsApp oder Telegram</span>
   </div>
 
   <div class="contact-item">
