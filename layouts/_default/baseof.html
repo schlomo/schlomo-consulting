@@ -70,6 +70,7 @@
         var scope = printBtn.getAttribute("data-print");
         if (scope === "it-check") {
           document.body.classList.add("print-it-check");
+          void document.body.offsetHeight;
           var cleanup = function () {
             document.body.classList.remove("print-it-check");
             window.removeEventListener("afterprint", cleanup);

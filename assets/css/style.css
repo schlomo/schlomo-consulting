@@ -842,7 +842,7 @@ site-footer a:hover {
         line-height: 1.4;
     }
 
-    body.print-it-check main > :not(#it-check) {
+    body.print-it-check .page-content > :not(#it-check) {
         display: none !important;
     }
 
