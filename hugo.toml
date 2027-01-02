@@ -22,12 +22,12 @@ disableKinds = ["taxonomy", "term", "RSS"]
     title = "Schlomo Schapiro: IT-Beratung & Open Source"
     weight = 1
     [languages.de.params]
-      description = "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Support für eigene Open-Source-Software."
+      description = "Unabhängige IT-Beratung aus Berlin (vor Ort & bundesweit remote): IT-Check kompakt zum Festpreis, Zweitmeinung & Sparring sowie KI-gestützte Nachlass- und Werkarchive."
       ogLocale = "de_DE"
 
   # To enable English later:
   # 1. Uncomment the block below.
-  # 2. Add i18n/en.toml and content/_index.en.md.
+  # 2. Add i18n/en.toml and content/*.en.md (matching _index, open-source, impressum).
   # 3. The language switcher in layouts/partials/language-switcher.html activates automatically.
   #
   # [languages.en]
@@ -36,16 +36,27 @@ disableKinds = ["taxonomy", "term", "RSS"]
   #   title = "Schlomo Schapiro: IT Consulting & Open Source"
   #   weight = 2
   #   [languages.en.params]
-  #     description = "Independent IT consulting, custom AI development, and support for own Open Source software."
+  #     description = "Independent IT consulting from Berlin (on-site & remote): fixed-price IT assessment, executive sparring, digital estate AI expert systems, and Open Source support."
   #     ogLocale = "en_US"
 
 [params]
   author = "Schlomo Schapiro"
   siteName = "Schlomo Schapiro"
+  legalBusinessName = "Schlomo Schapiro Open-Source Consulting"
   homepage = "https://schlomo.schapiro.org"
+  publicationsUrl = "https://schlomo.schapiro.org/p/publications.html"
+  softwareUrl = "https://schlomo.schapiro.org/p/software.html"
   email = "schlomo+consulting@schapiro.org"
+  phone = "+49 170 7537260"
+  phoneHref = "+491707537260"
   meetingUrl = "https://go.schapiro.org/meet"
-  impressumUrl = "https://www.schapiro.org/impressum/"
+  mapsUrl = "https://maps.app.goo.gl/7yWWcq5Z3Di36EZP7"
+
+  [params.address]
+    street = "Pohlstraße 89"
+    postalCode = "10785"
+    locality = "Berlin"
+    country = "DE"
 
   # Single source of truth for the color palette (matching archive.schlomo.schapiro.org).
   # Emitted as CSS custom properties in layouts/_default/baseof.html.

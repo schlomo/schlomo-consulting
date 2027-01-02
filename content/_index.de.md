@@ -1,65 +1,100 @@
 ---
 title: "Schlomo Schapiro: IT-Beratung & Open Source"
-description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwicklung und Support für eigene Open-Source-Software."
+description: "Unabhängige IT-Beratung aus Berlin (vor Ort & bundesweit remote): IT-Check kompakt zum Festpreis, Zweitmeinung & Sparring sowie KI-gestützte Nachlass- und Werkarchive."
 ---
 
 <div class="intro-lead">
-<p class="intro-heading"><strong>Unabhängige IT-Beratung, Open-Source-Support und Spezialentwicklung.</strong></p>
-<img class="intro-portrait" src="/images/schlomo-portrait.svg" alt="Porträtfoto von Schlomo Schapiro" width="180" height="180">
-<p>Ich unterstütze kleinere Unternehmen, Kanzleien, Verwaltungen, Vereine und Gemeinden dabei, ihre IT übersichtlich, sicher und verlässlich aufzustellen. Ich verkaufe weder Lizenzen noch Hardware oder Wartungsverträge und berate dadurch unabhängig.</p>
-<p>Seit 30 Jahren arbeite ich in der IT-Praxis, schreibe regelmäßig für <em>iX</em> und Heise, spreche auf Fachkonferenzen und entwickle Open-Source-Software. Diese Erfahrung bringe ich direkt in kleinere Organisationen ein.</p>
+<span class="intro-eyebrow">Berlin · vor Ort &amp; bundesweit remote</span>
+<p class="intro-heading"><strong>Übersicht, Sicherheit und verlässliche Backups für eure IT – unabhängig geprüft.</strong></p>
+<img class="intro-portrait" src="/images/schlomo-portrait.svg" alt="Porträtfoto von Schlomo Schapiro" width="164" height="164">
+<p>Ich unterstütze kleinere Unternehmen, Kanzleien, Hausverwaltungen, Vereine, Stiftungen und Gemeinden dabei, Ordnung und Verlässlichkeit in Konten, Cloud-Dienste, Notfallvorsorge und den KI-Einsatz zu bringen. Da ich weder Hardware noch Lizenzen oder Wartungsverträge verkaufe, bekommst du eine ehrliche Einschätzung ohne Verkaufsinteresse.</p>
 <div class="cta-row">
-  <a class="btn-primary" href="#it-check">Zum IT-Check kompakt</a>
-  <a class="btn-secondary" href="#kontakt">Kontakt aufnehmen</a>
+  <a class="btn-primary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen</a>
+  <a class="btn-secondary" href="#it-check">Zum IT-Check kompakt ↓</a>
 </div>
+<p class="intro-credentials">Seit 30 Jahren arbeite ich in der IT-Praxis, führe im Hauptberuf große Architektur-Reviews und Technical Due Diligences für Unternehmen und Investoren durch und schreibe regelmäßig für <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener"><em>iX</em> und Heise</a>. Diese Erfahrung übersetze ich gezielt auf kleinere Organisationen. Daneben bin ich Co-Maintainer von <a href="/open-source/">Relax-and-Recover (ReaR) und weiterer Open-Source-Software</a>.</p>
 </div>
 
 <section class="section-card featured" id="it-check">
-<span class="section-eyebrow pill-badge">IT-CHECK KOMPAKT · FESTPREIS</span>
+<span class="section-eyebrow pill-badge">IT-CHECK KOMPAKT · KOMPLETT-CHECK ZUM FESTPREIS</span>
 <h2>Unabhängige IT-Standortbestimmung</h2>
 
-<p>Der <strong>IT-Check kompakt</strong> liefert eine sachliche Bestandsaufnahme in fünf Bereichen, auf Wunsch gemeinsam mit eurem bestehenden IT-Betreuer:</p>
+<p>Der <strong>IT-Check kompakt</strong> überträgt die strukturierte Prüfmethodik aus großen Unternehmens- und Due-Diligence-Prüfungen auf deine Organisationsgröße: schlank im Ablauf, ohne lange Vorab-Fragebögen und gern gemeinsam mit eurer internen oder externen IT.</p>
 
-<p class="audience-note"><strong>Für wen das passt:</strong> Für Unternehmen, Kanzleien, Verwaltungen, Vereine und Gemeinden ohne eigene IT-Abteilung ebenso wie für Organisationen mit ein oder zwei IT-Verantwortlichen, die eine unabhängige Zweitmeinung und Rückendeckung von außen suchen.</p>
+<p class="audience-note"><strong>Für wen das passt:</strong> Für Unternehmen, Kanzleien, Hausverwaltungen, Vereine, Stiftungen und Gemeinden ohne eigene IT-Abteilung ebenso wie für Organisationen mit ein oder zwei IT-Verantwortlichen, die eine unabhängige Zweitmeinung und fachliche Rückendeckung suchen.</p>
 
 <div class="topic-grid">
   <div class="topic-tile">
-    <strong>1. Überblick &amp; Ordnung</strong>
-    <p>Welche Systeme, Konten, Lizenzen und Abhängigkeiten es gibt und wer im Ernstfall Zugang hat.</p>
+    <strong>1. Alltag, Lizenzen &amp; Kosten</strong>
+    <p>Bezahlte Funktionen vorhandener Software besser nutzen, doppelte SaaS-Abos streichen und unnötige Handarbeit abstellen.</p>
   </div>
   <div class="topic-tile">
-    <strong>2. Sicherheit &amp; Zugriffe</strong>
-    <p>Passwörter, Zwei-Faktor-Schutz, Admin-Rechte und sinnvolle Basissicherheit im Alltag.</p>
+    <strong>2. KI sinnvoll &amp; sauber nutzen</strong>
+    <p>Echte Arbeitserleichterungen finden und KI über passende Geschäftstarife mit Auftragsverarbeitung (auch mit Blick auf § 203 StGB) statt über private Konten nutzen.</p>
   </div>
   <div class="topic-tile">
-    <strong>3. Backup &amp; Notfallvorsorge</strong>
-    <p>Was sich im Ernstfall tatsächlich wiederherstellen lässt und wo Lücken zwischen Backup und Betrieb bestehen.</p>
+    <strong>3. Datenbesitz &amp; Notfallvorsorge</strong>
+    <p>Cloud-Verträge regeln Eigentum, aber noch keinen Besitz: Wir prüfen, ob ihr eine nutzbare Kopie eurer Kerndaten selbst in der Hand habt und im Ernstfall zügig wieder arbeitsfähig seid.</p>
   </div>
   <div class="topic-tile">
-    <strong>4. Datensouveränität &amp; Cloud</strong>
-    <p>Wie ihr trotz SaaS und Cloud eine nutzbare Kopie eurer wichtigsten Daten selbst in der Hand behaltet.</p>
+    <strong>4. IT-Sicherheit mit einfachen Mitteln</strong>
+    <p>Konten, E-Mail, Domain und Website mit wirksamen Grundlagen wie durchgängigem Zwei-Faktor-Schutz, getrennten Admin-Rechten und Notfallzugängen absichern.</p>
   </div>
   <div class="topic-tile">
-    <strong>5. KI sinnvoll nutzen</strong>
-    <p>Passende Geschäftstarife, klare Regeln fürs Team und Anwendungsfälle, die im Alltag tatsächlich Zeit sparen.</p>
+    <strong>5. Aufstellung, Wissen &amp; Betreuung</strong>
+    <p>Klären, ob Zugänge und Wissen bei Ausfällen verteilt sind, wie Passwörter geteilt werden und ob eure heutige IT-Betreuung zu euren Plänen passt.</p>
   </div>
 </div>
 
 <h3>Ablauf in drei Schritten</h3>
 <ol>
-  <li><strong>Kurzes Vorgespräch:</strong> Wir klären in 15 Minuten per Videokonferenz, ob der Check zu eurer Situation passt.</li>
-  <li><strong>Bestandsaufnahme:</strong> Strukturierter Blick auf eure IT-Landschaft, gemeinsam mit dir und gern auch eurem IT-Dienstleister oder internen IT-Verantwortlichen.</li>
-  <li><strong>Auswertung &amp; Maßnahmenplan:</strong> Ein priorisierter Bericht in verständlicher Sprache, den ihr selbst oder mit eurem Dienstleister umsetzen könnt.</li>
+  <li><strong>Kurzes Kennenlernen:</strong> In 15 Minuten per Videokonferenz klären wir eure Ausgangslage; zur Vorbereitung reichen anschließend fünf kurze Stichpunkte per E-Mail.</li>
+  <li><strong>Gemeinsamer System-Durchgang:</strong> Wir ordnen eure Werkzeuge nach geschäftlicher Kritikalität ein und schauen vor Ort in Berlin oder remote strukturiert auf eure wichtigsten Systeme.</li>
+  <li><strong>Bericht &amp; Ergebnisgespräch:</strong> Ihr erhaltet einen verständlichen PDF-Bericht mit klaren Empfehlungen, den wir gemeinsam in Ruhe durchgehen.</li>
 </ol>
 
+<div class="deliverable-box">
+  <h3>Was im Bericht steht (5–8 Seiten PDF)</h3>
+  <ul>
+    <li><strong>Management-Zusammenfassung &amp; Ampelbewertung</strong> auf einer Seite über alle fünf Bereiche.</li>
+    <li><strong>Konkrete Einordnung pro Bereich</strong> – ausdrücklich auch dazu, was bei euch bereits gut gelöst ist.</li>
+    <li><strong>Priorisierte To-do-Liste</strong> (<em>Sofortmaßnahmen</em>, <em>Mittelfristig</em>, <em>Strategisch</em>) inklusive Empfehlung, wer welchen Punkt am besten umsetzt.</li>
+  </ul>
+</div>
+
 <div class="price-box">
-  <p><strong>2.850 € Endpreis (Brutto = Netto)</strong> ohne zusätzliche Mehrwertsteuer gemäß § 19 UStG (Kleinunternehmerregelung). Für Organisationen ohne Vorsteuerabzug wie Vereine, Stiftungen, Gemeinden oder Heilberufe entfällt damit der 19-%-Aufschlag. Für gemeinnützige Organisationen sind nach Absprache Sonderkonditionen möglich.</p>
+  <p><strong>2.850 € Festpreis (Endpreis, Brutto = Netto)</strong> für die komplette Standortbestimmung einschließlich System-Durchgang, schriftlichem Bericht mit priorisierter To-do-Liste und persönlichem Ergebnisgespräch.</p>
+  <p class="price-sub">Gemäß § 19 UStG (Kleinunternehmerregelung) fällt keine zusätzliche Umsatzsteuer an; Organisationen ohne Vorsteuerabzug wie Vereine, Stiftungen, Gemeinden oder Heilberufe sparen damit direkt den 19-%-Aufschlag. Gemeinnützige Organisationen erhalten zum selben Festpreis zusätzlich ein Nachfass-Gespräch nach drei Monaten.</p>
 </div>
 
 <div class="cta-row">
-  <a class="btn-primary" href="#kontakt">Anfragen</a>
-  <a class="btn-secondary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen</a>
+  <a class="btn-primary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen</a>
+  <a class="btn-secondary" href="#kontakt">Direkt schreiben oder anrufen</a>
   <button type="button" class="print-link" data-print="it-check">IT-Check kompakt als A4-Blatt drucken / PDF</button>
+</div>
+
+<div class="faq-list">
+  <h3>Häufige Fragen zum IT-Check</h3>
+  <details class="faq-item">
+    <summary>Brauchst du vorab unsere Admin-Passwörter?</summary>
+    <p>Nein. Wir schauen im Termin gemeinsam auf den Bildschirm, vor Ort in Berlin oder per Bildschirmfreigabe. Eure Zugangsdaten bleiben jederzeit ausschließlich bei euch.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Wie gehst du mit Vertraulichkeit und Berufsgeheimnissen um?</summary>
+    <p>Vorab unterzeichne ich selbstverständlich eine Vertraulichkeitserklärung, für Kanzleien oder Heilberufe auch eine Verpflichtung nach § 203 StGB. Wir sichten Einstellungen und Strukturen, ohne Mandanten- oder Patientendaten kopieren zu müssen.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Arbeitest du gegen unseren bestehenden IT-Dienstleister?</summary>
+    <p>Im Gegenteil: Interne Admins und externe Betreuer halten euren Betrieb im Alltag am Laufen. Ich liefere eine unabhängige Außensicht und Rückendeckung bei Prioritäten und Investitionen und beziehe eure IT deshalb gern direkt mit ein.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Was passiert nach dem Ergebnisgespräch?</summary>
+    <p>Es gibt keinen Folgedruck und keinen Wartungsvertrag. Viele Punkte aus der To-do-Liste könnt ihr selbst oder mit eurem bestehenden IT-Betreuer umsetzen; wenn ihr bei einer Vergabe oder Einzelentscheidung Begleitung wünscht, bin ich punktuell ansprechbar.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Findet der Check vor Ort oder remote statt?</summary>
+    <p>Im Raum Berlin komme ich gern zu euch vor Ort, bundesweit führen wir den System-Durchgang genauso strukturiert per Videokonferenz und Bildschirmfreigabe durch.</p>
+  </details>
 </div>
 </section>
 
@@ -70,86 +105,55 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwic
 <p>Neben dem <em>IT-Check kompakt</em> kannst du mich punktuell dazuholen, wenn eine größere Entscheidung ansteht:</p>
 <ul>
   <li><strong>Unabhängige Zweitmeinung</strong> vor Software-, Cloud- oder Dienstleister-Entscheidungen, einschließlich der Frage, was sich weglassen oder mit Bordmitteln lösen lässt.</li>
-  <li><strong>Datensouveränität &amp; Notfallvorsorge:</strong> Praktische Konzepte, damit wichtige Daten nicht im SaaS-Konto feststecken.</li>
-  <li><strong>KI sinnvoll einführen:</strong> Auswahl passender Geschäftstarife, klare Regeln fürs Team und realistische Einschätzung von Nutzen und Grenzen.</li>
-  <li><strong>Begleitung bei der Umsetzung:</strong> Ich übernehme keinen laufenden Tages-Support, helfe aber gern bei der Auswahl passender IT-Dienstleister und der fachlichen Einordnung von Angeboten und Ergebnissen.</li>
+  <li><strong>Datensouveränität &amp; Notfallvorsorge:</strong> Praktische Konzepte, damit wichtige Geschäftsdaten nicht im SaaS-Konto feststecken.</li>
+  <li><strong>KI sinnvoll einführen:</strong> Auswahl passender Geschäftstarife, klare Spielregeln fürs Team und realistische Einschätzung von Nutzen und Grenzen.</li>
+  <li><strong>Begleitung bei Auswahl &amp; Umsetzung:</strong> Ich übernehme keinen laufenden Tages-Support, helfe aber gern bei der Auswahl passender IT-Dienstleister und der fachlichen Einordnung von Angeboten und Ergebnissen.</li>
 </ul>
 
 <div class="card-cta">
-  <a href="#kontakt">Thema anfragen →</a>
+  <a href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen →</a>
+  <a class="cta-muted" href="#kontakt">oder Nachricht senden</a>
 </div>
 </section>
 
-<section class="section-card" id="ki-entwicklung">
-<span class="section-eyebrow">Spezialprojekte</span>
-<h2>Individuelle KI-Entwicklung &amp; digitale Archive</h2>
+<section class="section-card" id="ki-archive">
+<span class="section-eyebrow">Digitale Nachlässe &amp; Wissensbestände</span>
+<h2>KI-gestützte Nachlass- &amp; Werkarchive</h2>
 
-<p>Manche Aufgaben passen in kein Standard-Tool: gewachsene Daten- oder Dokumentenbestände erschließen, KI-gestützte Arbeitsabläufe bauen oder schlanke Web-Plattformen schaffen, die langfristig ohne teure Plattform-Abhängigkeit laufen.</p>
+<p>Literarische, wissenschaftliche oder familiäre Nachlässe sowie über Jahrzehnte gewachsene Stiftungs-, Vereins- und Gemeindebestände liegen oft verstreut in Manuskripten, Scans, Briefen, E-Mails, Verträgen, Ton- und Filmaufnahmen sowie Fotos. Standard-Software scheitert regelmäßig an dieser Mischung aus Sprachen, Formaten und historischem Kontext.</p>
 
-<p>Ich entwickle solche Lösungen von der Daten-Pipeline bis zur fertigen Oberfläche, in offenen Formaten, nachvollziehbar dokumentiert und so aufgebaut, dass ihr sie selbst weiterbetreiben könnt.</p>
+<p>Auf Basis eigener Praxisprojekte entwickle ich dafür maßgeschneiderte, quellenbasierte KI-Expertensysteme und langlebige digitale Werkausgaben: in offenen Formaten, ohne laufende Plattform-Abhängigkeit und so dokumentiert, dass Familien, Stiftungen oder Redaktionen ihre Bestände dauerhaft selbst in der Hand behalten.</p>
 
-<h3>Referenz aus der Praxis: Nachlass-Archiv &amp; Gedenkseite Boris Schapiro</h3>
+<h3>Umgesetztes Referenzprojekt: Nachlass-Archiv &amp; Werkausgabe Boris Schapiro</h3>
 <ul>
-  <li><strong>KI-gestütztes Privatarchiv:</strong> Erschließung eines rund 250 GB großen Nachlasses aus Gedichten, Prosa, Briefen, E-Mails, Verträgen, Facebook-Texten, Ton- und Filmaufnahmen sowie Fotos. Das System verbindet strukturierte Suche und Transkription mit gelernten Stilmerkmalen und Eigenheiten des Werks. Über <strong>MCP</strong> an moderne KI-Modelle angebunden, unterstützt es Recherche und Redaktion quellenbasiert, mit menschlicher Prüfung vor jeder Veröffentlichung.</li>
-  <li><strong>Mehrsprachige Werkausgabe <a href="https://boris.schapiro.org/" target="_blank" rel="noopener">boris.schapiro.org</a>:</strong> Schnelle, datensparsame und mehrsprachige statische Website (Hugo auf Cloudflare) mit Volltextsuche sowie klarer Trennung zwischen privatem Archiv und öffentlichem Webauftritt.</li>
+  <li><strong>Quellenbasiertes KI-Expertensystem (rund 250 GB Bestand):</strong> Erschließung von Gedichten, Prosa, Briefen, E-Mails, Verträgen, Ton- und Filmaufnahmen sowie Fotografien in mehreren Sprachen. Strukturierte Suche, Transkription und dokumentierte Werkregeln sind so mit aktuellen KI-Modellen verbunden, dass Fragen zu Textfassungen, Datierungen und Zusammenhängen stets mit konkreten Quellenbelegen beantwortet werden.</li>
+  <li><strong>Mehrsprachige Werkausgabe <a href="https://boris.schapiro.org/" target="_blank" rel="noopener">boris.schapiro.org</a>:</strong> Schnelle, datensparsame statische Website mit Volltextsuche sowie strikter Trennung zwischen geschütztem Privatarchiv und öffentlichem Webauftritt – veröffentlicht wird ausschließlich nach menschlicher Prüfung.</li>
 </ul>
 
 <div class="card-cta">
-  <a href="#kontakt">Projektidee kurz besprechen →</a>
+  <a href="https://go.schapiro.org/meet" target="_blank" rel="noopener">Archiv- oder Nachlassprojekt im 15-Minuten-Gespräch klären →</a>
+  <a class="cta-muted" href="#kontakt">oder Nachricht senden</a>
 </div>
-</section>
-
-<section class="section-card" id="open-source">
-<span class="section-eyebrow">Direkt vom Autor</span>
-<h2>Open Source &amp; Google Workspace Add-ons</h2>
-
-<p>Nutzt ihr eines meiner Open-Source-Projekte auf <a href="https://github.com/schlomo" target="_blank" rel="noopener">GitHub</a> oder meine Erweiterungen für Google Workspace? Als Autor unterstütze ich euch direkt bei Einsatz, Anpassung oder Erweiterung in eurer Umgebung.</p>
-
-<ul>
-  <li><strong>Google Workspace Add-ons</strong> (<a href="https://schlomo.schapiro.org/p/software.html" target="_blank" rel="noopener">Übersicht &amp; Marketplace-Links</a>): <em>Smart Quotes Localizer</em> (typografische Anführungszeichen in Google Docs), <em>Set A* Page Size</em> (DIN-A- und Umschlagsformate), <em>Set Zebra Page Size</em> (Etikettendrucker-Formate) sowie <em>Event Sign-Up</em> (Selbst-Anmeldung aus Google Forms direkt in Google Calendar).</li>
-  <li><strong>Linux &amp; Betrieb:</strong> <em>Rsync Backup Made Easy (rbme)</em>, <em>Kiosk Browser</em> sowie weitere Werkzeuge für Automatisierung, Backup und zuverlässigen Betrieb auf <a href="https://github.com/schlomo" target="_blank" rel="noopener">github.com/schlomo</a>.</li>
-</ul>
-
-<p>Mehr zu meiner Arbeitsweise, meinen Fachartikeln (u. a. im <em>iX</em>-Magazin) und Vorträgen findest du im <a href="https://schlomo.schapiro.org" target="_blank" rel="noopener">Blog</a>, in der <a href="https://schlomo.schapiro.org/p/publications.html" target="_blank" rel="noopener">Publikationsliste</a> sowie bei meinen <a href="https://schlomo.schapiro.org/p/5-devops-principles.html" target="_blank" rel="noopener">fünf DevOps-Prinzipien</a>.</p>
-</section>
-
-<section class="section-card" id="rear">
-<span class="section-eyebrow">Linux Bare-Metal Disaster Recovery</span>
-<h2>Relax-and-Recover (ReaR)</h2>
-
-<p><strong>Relax-and-Recover (ReaR)</strong> ist eine ausgereifte Open-Source-Lösung (GPL) zur vollautomatischen Notfallwiederherstellung (<em>bare-metal disaster recovery</em>) von Linux-Systemen, vom einzelnen Server bis zur Rechenzentrums-Umgebung. ReaR ist Bestandteil vieler Linux-Distributionen, darunter SUSE Linux Enterprise und Red Hat Enterprise Linux.</p>
-
-<p>Viele Backuplösungen sichern nur Dateien und setzen ein laufendes Betriebssystem voraus. Bei Festplattenausfall oder Hardware-Tausch muss das System deshalb erst manuell neu aufgesetzt werden, bevor Daten zurückgespielt werden können. ReaR integriert vorhandene Backuplösungen und erzeugt ein bootfähiges Wiederherstellungsmedium, das nach dem Start das gesamte System samt Einstellungen, Anwendungen und Nutzdaten vollautomatisch wiederherstellt, auch ohne tiefes Linux-Spezialwissen vor Ort.</p>
-
-<p>Ohne vorhandene Backuplösung bringt ReaR eine eigene Sicherung auf Basis von <code>tar</code> oder <code>rsync</code> mit und macht zum Beispiel eine externe USB-Festplatte zu einem regelmäßig aktualisierten, bootfähigen Notfallmedium.</p>
-
-<ul>
-  <li>Projekt-Homepage: <a href="https://relax-and-recover.org/" target="_blank" rel="noopener">relax-and-recover.org</a></li>
-  <li>Kurzer Eindruck im Einsatz: <a href="https://www.youtube.com/watch?v=33326XobwYg" target="_blank" rel="noopener">Demonstrationsvideo auf YouTube</a></li>
-</ul>
-
-<p>Als Co-Maintainer unterstütze ich direkt bei Architektur, Integration in eure Backup-Landschaft, Tests und konkreten Anpassungen.</p>
 </section>
 
 <section class="section-card" id="kontakt">
-<span class="section-eyebrow">Direkt erreichbar</span>
+<span class="section-eyebrow">Berlin · vor Ort &amp; remote</span>
 <h2>Kontakt</h2>
 
-<p>Ruf mich kurz an, schreib mir ein paar Zeilen zu deiner Situation oder buch ein 15-minütiges Kennenlernen per Videokonferenz. Dann klären wir kurz, ob und wie ich dir helfen kann.</p>
+<p>Ich arbeite aus Berlin heraus – persönlich vor Ort im Raum Berlin und bundesweit per Videokonferenz. Buch dir direkt ein unverbindliches 15-Minuten-Kennenlernen per Videokonferenz oder meld dich kurz telefonisch, per E-Mail oder Messenger.</p>
 
 <div class="contact-controls">
   <div class="contact-item">
     <div class="contact-actions">
-      <a class="btn-primary" href="tel:+491707537260">Anrufen: +49 170 7537260</a>
-      <button type="button" class="copy-btn" data-copy="+49 170 7537260">Nummer kopieren</button>
+      <a class="btn-primary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Videokonferenz buchen</a>
     </div>
+    <span class="contact-hint">Direkte Terminauswahl im Kalender (Google Meet)</span>
   </div>
 
   <div class="contact-item">
     <div class="contact-actions">
-      <a class="btn-secondary" href="https://signal.me/#eu/5dWrSNN1k3w453XGXizOQ6Da0THI9yAHTDmgJ0lUbpX9lFEc5LNDkZ3hhelcATvt" target="_blank" rel="noopener">Signal</a>
-      <a class="btn-secondary" href="https://wa.me/491707537260" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn-secondary" href="https://t.me/schlomoschapiro" target="_blank" rel="noopener">Telegram (@schlomoschapiro)</a>
+      <a class="btn-secondary" href="tel:+491707537260">Anrufen: +49 170 7537260</a>
+      <button type="button" class="copy-btn" data-copy="+49 170 7537260">Nummer kopieren</button>
     </div>
   </div>
 
@@ -163,10 +167,12 @@ description: "Unabhängige IT-Beratung, IT-Check kompakt, individuelle KI-Entwic
 
   <div class="contact-item">
     <div class="contact-actions">
-      <a class="btn-secondary" href="https://go.schapiro.org/meet" target="_blank" rel="noopener">15-Minuten-Kennenlernen per Videokonferenz buchen</a>
+      <a class="btn-secondary" href="https://signal.me/#eu/5dWrSNN1k3w453XGXizOQ6Da0THI9yAHTDmgJ0lUbpX9lFEc5LNDkZ3hhelcATvt" target="_blank" rel="noopener">Signal</a>
+      <a class="btn-secondary" href="https://wa.me/491707537260" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn-secondary" href="https://t.me/schlomoschapiro" target="_blank" rel="noopener">Telegram (@schlomoschapiro)</a>
     </div>
   </div>
 </div>
 
-<p class="contact-legal">Vollständige Angaben und Hinweise zum Datenschutz stehen im <a href="https://www.schapiro.org/impressum/" target="_blank" rel="noopener">Impressum</a>. Diese Website ist rein statisch, lädt keine externen Schriften, setzt keine Cookies und nutzt kein Tracking.</p>
+<p class="contact-legal">Standort: Pohlstraße 89, 10785 Berlin (<a href="https://maps.app.goo.gl/7yWWcq5Z3Di36EZP7" target="_blank" rel="noopener">Google-Unternehmensprofil</a>). Rechtliche Angaben und Hinweise zur Datenverarbeitung stehen im <a href="/impressum/">Impressum &amp; Datenschutz</a>. Diese Website ist statisch, setzt keine Cookies und lädt keine externen Schriften; für eine anonyme Besuchsstatistik nutze ich Cloudflare Web Analytics (ohne Cookies, ohne Profilbildung).</p>
 </section>

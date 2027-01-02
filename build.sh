@@ -39,6 +39,7 @@ fi
 
 node bin/prepare-og-assets.mjs
 hugo "${hugo_args[@]}"
+node bin/write-favicon-ico.mjs "$out_dir"
 
 if "$production"; then
   node bin/check-site.mjs "$out_dir" --production

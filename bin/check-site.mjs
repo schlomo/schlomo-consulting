@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Zero-dependency post-build verification over public/:
-// - Required pages exist (index.html, 404.html)
+// - Required pages & icons exist (index.html, open-source/index.html, impressum/index.html, 404.html, favicon.ico, favicon.svg, apple-touch-icon.png)
+// - favicon.ico carries a valid ICO header
+// - Assets/css/style.css contains zero hard-coded hex/hsl colors
 // - Every HTML page has title, description, favicon, and proper noindex behavior
-// - Non-404 pages have canonical + Open Graph tags
+// - Non-404 pages have canonical + Open Graph tags + valid JSON-LD (where present)
 // - Internal href/src attributes and in-page #anchor targets resolve
 // - static/_redirects uses explicit 301 status codes and valid targets
 //
@@ -14,6 +16,7 @@ import path from "node:path";
 const args = process.argv.slice(2);
 const siteDir = args.find((a) => !a.startsWith("-")) || "public";
 const isProduction = args.includes("--production");
+const repoRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
 const errors = [];
 
@@ -71,9 +74,34 @@ if (!fs.existsSync(siteDir)) {
   process.exit(1);
 }
 
-for (const req of ["index.html", "404.html"]) {
+for (const req of [
+  "index.html",
+  "open-source/index.html",
+  "impressum/index.html",
+  "404.html",
+  "favicon.ico",
+  "favicon.svg",
+  "apple-touch-icon.png",
+]) {
   if (!fs.existsSync(path.join(siteDir, req))) {
     fail(`Missing required output file: ${req}`);
+  }
+}
+
+const icoPath = path.join(siteDir, "favicon.ico");
+if (fs.existsSync(icoPath)) {
+  const ico = fs.readFileSync(icoPath);
+  if (ico.length < 40 || ico[0] !== 0 || ico[1] !== 0 || ico[2] !== 1 || ico[3] !== 0) {
+    fail("favicon.ico does not start with a valid ICO header");
+  }
+}
+
+// Enforce single-source color palette invariant in assets/css/style.css
+const cssPath = path.join(repoRoot, "assets", "css", "style.css");
+if (fs.existsSync(cssPath)) {
+  const cssNoComments = fs.readFileSync(cssPath, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  if (/#[0-9a-fA-F]{3,8}\b/.test(cssNoComments) || /\bhsl\s*\(/i.test(cssNoComments)) {
+    fail("assets/css/style.css contains hard-coded hex/hsl colors (use [params.colors] CSS variables)");
   }
 }
 
@@ -118,8 +146,11 @@ for (const file of htmlFiles) {
   if (!/<title>[^<]+<\/title>/i.test(html)) {
     fail(`${rel}: missing non-empty <title>`);
   }
-  if (!links.some((l) => l.rel === "icon" && l.href)) {
-    fail(`${rel}: missing favicon <link rel="icon">`);
+  if (!links.some((l) => l.rel === "icon" && l.href === "/favicon.ico")) {
+    fail(`${rel}: missing <link rel="icon" href="/favicon.ico">`);
+  }
+  if (!links.some((l) => l.rel === "icon" && l.href === "/favicon.svg")) {
+    fail(`${rel}: missing <link rel="icon" href="/favicon.svg">`);
   }
 
   const hasNoindex = metas.some(
@@ -161,6 +192,18 @@ for (const file of htmlFiles) {
     }
   }
 
+  // Validate JSON-LD blocks (handles quoted or unquoted type=application/ld+json)
+  for (const m of html.matchAll(/<script\b[^>]*type=(?:"application\/ld\+json"|'application\/ld\+json'|application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      if (!parsed["@context"] || !parsed["@type"]) {
+        fail(`${rel}: JSON-LD missing @context or @type`);
+      }
+    } catch (err) {
+      fail(`${rel}: invalid JSON-LD (${err.message})`);
+    }
+  }
+
   // Collect element IDs for in-page anchor checks
   const ids = new Set();
   for (const m of html.matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi)) {
@@ -187,8 +230,27 @@ for (const file of htmlFiles) {
       continue;
     }
     if (url.startsWith("/")) {
-      if (!targetExists(url) && !redirectSources.has(url)) {
+      const [pathOnly, frag] = url.split("#");
+      if (!targetExists(pathOnly) && !redirectSources.has(pathOnly)) {
         fail(`${rel}: broken internal link '${url}'`);
+      } else if (frag) {
+        const stripped = pathOnly.replace(/^\//, "");
+        const targetHtmlPath = !stripped
+          ? path.join(siteDir, "index.html")
+          : fs.existsSync(path.join(siteDir, stripped, "index.html"))
+            ? path.join(siteDir, stripped, "index.html")
+            : path.join(siteDir, stripped);
+        if (fs.existsSync(targetHtmlPath) && targetHtmlPath.endsWith(".html")) {
+          const targetHtml = fs.readFileSync(targetHtmlPath, "utf8");
+          const targetIds = new Set(
+            [...targetHtml.matchAll(/\bid=(?:"([^"]+)"|'([^']+)'|([^\s"'=<>`]+))/gi)].map(
+              (x) => x[1] || x[2] || x[3]
+            )
+          );
+          if (!targetIds.has(frag)) {
+            fail(`${rel}: broken cross-page anchor '${url}'`);
+          }
+        }
       }
     }
   }
